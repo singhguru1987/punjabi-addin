@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
+  <Id>7b0f2c1e-4a8d-4f6b-9c3e-2d5a1e8b9f40</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Me</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Punjabi Unicode Converter"/>
+  <Description DefaultValue="Convert AnmolLipi and GurbaniAkhar text to Unicode."/>
+  <IconUrl DefaultValue="https://singhguru1987.github.io/punjabi-addin/icon.png"/>
+  <SupportUrl DefaultValue="https://singhguru1987.github.io/punjabi-addin/taskpane.html"/>
+  <Hosts><Host Name="Document"/></Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://singhguru1987.github.io/punjabi-addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>
