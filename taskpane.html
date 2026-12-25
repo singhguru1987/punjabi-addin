@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punjabi Unicode Converter</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body{font:14px "Segoe UI",sans-serif;margin:16px;color:#14233b;background:#fff}
+h1{font:600 22px Raavi,"Segoe UI",sans-serif;border-bottom:4px solid #e8890c;padding-bottom:8px}
+button{width:100%;padding:12px;background:#14336b;color:#fff;border:0;font-size:15px;cursor:pointer}
+label{display:block;margin:14px 0}
+</style></head><body>
+<h1>ਯੂਨੀਕੋਡ ਕਨਵਰਟਰ</h1>
+<button id="mic" onclick="mic()">🎤 Speak Punjabi</button>
+<label><input type="checkbox" id="direct"> Type directly into Word (run word_mic.py first)</label>
+<textarea id="box" rows="6" style="width:100%;box-sizing:border-box;margin:8px 0;font:20px AnmolLipi,Raavi" placeholder="Speech appears here"></textarea>
+<button id="ins" onclick="insert()" hidden>Insert into Word (AnmolLipi)</button>
+<p><button onclick="copy()">Copy</button></p>
+<p><button onclick="toUni()">Convert box to Unicode</button></p>
+<p id="info" role="status"></p>
+<hr>
+<p>Select AnmolLipi or GurbaniAkhar text in your document, then convert it.</p>
+<label><input type="checkbox" id="all"> Convert all selected text, whatever its font (select only Punjabi)</label>
+<button onclick="run()">Convert selection</button>
+<p id="msg" role="status"></p>
+<script>
+const M={};
+function pairs(a,b){const u=b.split(" ");[...a].forEach((c,i)=>M[c]=u[i]);}
+pairs("aAeshkKgG|cCjJ\\tTfFxqQdDnpPbBmXrlvV","ੳ ਅ ੲ ਸ ਹ ਕ ਖ ਗ ਘ ਙ ਚ ਛ ਜ ਝ ਞ ਟ ਠ ਡ ਢ ਣ ਤ ਥ ਦ ਧ ਨ ਪ ਫ ਬ ਭ ਮ ਯ ਰ ਲ ਵ ੜ");
+pairs("S^ZzL&","ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਲ਼ ਫ਼");
+pairs("wiIuUyYoOMN`~RHEW","ਾ ਿ ੀ ੁ ੂ ੇ ੈ ੋ ੌ ੰ ਂ ੱ ੱ ੍ਰ ੍ਹ ਓ ਾਂ");
+pairs("Í†˜çÎïüµ¨¤","੍ਵ ੍ਟ ੍ਨ ੍ਚ ੍ਯ ੵ ੁ ੰ ੂ ੱ");
+pairs("[]<>0123456789","। ॥ ੴ ☬ ੦ ੧ ੨ ੩ ੪ ੫ ੬ ੭ ੮ ੯");
+M["ƒ"]="ਨੂੰ";
+
+function convert(s){
+  // sihari is typed before its consonant; Unicode stores it after
+  s=s.replace(/i([^\s][RHÍ†˜çÎ]*)/g,"$1i");
+  let o=[...s].map(c=>M[c]??c).join("");
+  o=o.replace(/([ਾ-ੌ]+)((?:੍.)+)/g,"$2$1").replace(/([ੰਂੱ])([ਾ-ੌ])/g,"$2$1");
+  const v={"ਅਾ":"ਆ","ਅੈ":"ਐ","ਅੌ":"ਔ","ੲਿ":"ਇ","ੲੀ":"ਈ","ੲੇ":"ਏ","ੳੁ":"ਉ","ੳੂ":"ਊ"};
+  return o.replace(/ਅ[ਾੈੌ]|ੲ[ਿੀੇ]|ੳ[ੁੂ]/g,m=>v[m]);
+}
+
+const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const kid=(e,n)=>e&&[...e.children].find(c=>c.localName===n);
+function convertXml(xml,all){
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  const body=doc.getElementsByTagNameNS(W,"body")[0];
+  let count=0,prev=null;
+  for(const r of [...body.getElementsByTagNameNS(W,"r")]){
+    const t=kid(r,"t"); if(!t)continue;
+    const pr=kid(r,"rPr"), f=kid(pr,"rFonts");
+    const legacy=f&&/anmol|gurbani/i.test([...f.attributes].map(a=>a.value).join());
+    if(!all&&!legacy)continue;
+    // join neighbouring runs with identical formatting so a sihari is not split from its letter
+    const key=pr?pr.outerHTML:"";
+    if(prev&&prev.key===key&&prev.r.nextElementSibling===r&&r.children.length===(pr?2:1)){
+      prev.raw+=t.textContent; r.remove(); continue;
+    }
+    if(prev)finish(prev);
+    prev={r,t,key,raw:t.textContent}; count++;
+  }
+  if(prev)finish(prev);
+  function finish(p){
+    p.t.textContent=convert(p.raw);
+    p.t.setAttribute("xml:space","preserve");
+    let pr=kid(p.r,"rPr");
+    if(!pr){pr=doc.createElementNS(W,"w:rPr");p.r.prepend(pr);}
+    let f=kid(pr,"rFonts");
+    if(!f){f=doc.createElementNS(W,"w:rFonts");const s=kid(pr,"rStyle");s?s.after(f):pr.prepend(f);}
+    for(const a of [...f.attributes])f.removeAttributeNode(a);
+    for(const n of ["ascii","hAnsi","cs"])f.setAttributeNS(W,"w:"+n,"Raavi");
+    const sz=kid(pr,"sz");
+    if(sz){let c=kid(pr,"szCs");if(!c){c=doc.createElementNS(W,"w:szCs");sz.after(c);}c.setAttributeNS(W,"w:val",sz.getAttributeNS(W,"val"));}
+  }
+  return {xml:new XMLSerializer().serializeToString(doc),count};
+}
+
+async function run(){
+  const msg=document.getElementById("msg");
+  try{
+    await Word.run(async ctx=>{
+      const sel=ctx.document.getSelection(); sel.load("text");
+      const ox=sel.getOoxml(); await ctx.sync();
+      if(!sel.text){msg.textContent="Select some text first.";return;}
+      const res=convertXml(ox.value,document.getElementById("all").checked);
+      if(!res.count){msg.textContent="No AnmolLipi or GurbaniAkhar font found. Tick the box above and try again.";return;}
+      sel.insertOoxml(res.xml,"Replace"); await ctx.sync();
+      msg.textContent="Converted. Please proofread; Ctrl+Z undoes it.";
+    });
+  }catch(e){msg.textContent="Could not convert: "+e.message+". Try a smaller selection.";}
+}
+
+const R={};
+for(const [k,v] of Object.entries(M)){const n=v.normalize("NFD");R[n]??=k;}
+const keys=Object.keys(R).sort((a,b)=>b.length-a.length);
+const rx=new RegExp(keys.map(k=>k.replace(/[[\]]/g,"\\$&")).join("|"),"g");
+function toAnmol(s){
+  const v={"ਆ":"ਅਾ","ਐ":"ਅੈ","ਔ":"ਅੌ","ਇ":"ੲਿ","ਈ":"ੲੀ","ਏ":"ੲੇ","ਉ":"ੳੁ","ਊ":"ੳੂ"};
+  return s.replace(/[ਆਐਔਇਈਏਉਊ]/g,c=>v[c]).normalize("NFD")
+    .replace(/([ਕ-ਹੜੲ]਼?(?:੍[ਰਹਵਟਨਚਯ])*)ਿ/g,"ਿ$1").replace(rx,m=>R[m]);
+}
+const $=id=>document.getElementById(id);
+let rec,unicode=false;
+function setUni(u){unicode=u;$("box").style.fontFamily=u?"Raavi":"AnmolLipi,Raavi";}
+function toUni(){if(!unicode){$("box").value=convert($("box").value);setUni(true);}}
+let queue=Promise.resolve();
+function send(t){
+  queue=queue.then(()=>fetch("http://127.0.0.1:8765",{method:"POST",body:t}))
+    .then(r=>{$("info").textContent=r.ok?"Typed into Word.":"Open a Word document first.";})
+    .catch(()=>{$("info").textContent="Cannot reach Word. Run word_mic.py and allow local network access.";});
+}
+function mic(){
+  if(rec){rec.stop();return;}
+  const S=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const fail="The mic does not work here. Open this page in Chrome, speak, then Copy and paste into Word.";
+  if(!S){$("info").textContent=fail;return;}
+  if(unicode){$("box").value=toAnmol($("box").value);setUni(false);}
+  rec=new S();rec.lang="pa-IN";rec.continuous=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)
+    if(e.results[i].isFinal){const t=toAnmol(e.results[i][0].transcript)+" ";$("box").value+=t;if($("direct").checked)send(t);}};
+  rec.onerror=e=>{$("info").textContent=e.error==="no-speech"?"No speech heard. Try again.":fail;};
+  rec.onend=()=>{rec=null;$("mic").textContent="🎤 Speak Punjabi";};
+  rec.start();$("mic").textContent="⏹ Stop";$("info").textContent="Listening...";
+}
+async function insert(){
+  if(!$("box").value)return;
+  await Word.run(async ctx=>{
+    const r=ctx.document.getSelection().insertText($("box").value,"Replace");
+    r.font.name=unicode?"Raavi":"AnmolLipi";r.select();await ctx.sync();
+  });
+}
+async function copy(){
+  const t=$("box").value,f=unicode?"Raavi":"AnmolLipi";
+  const h=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>");
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/plain":new Blob([t],{type:"text/plain"}),
+      "text/html":new Blob([`<span style="font-family:${f}">${h}</span>`],{type:"text/html"})})]);
+    $("info").textContent="Copied.";
+  }catch(e){$("box").select();$("info").textContent="Press Ctrl+C to copy.";}
+}
+Office.onReady(i=>{if(i.host)$("ins").hidden=false;});
+
+</script></body></html>
