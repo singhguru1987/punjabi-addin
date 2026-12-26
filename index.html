@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)https://typing-sgpc.web.app/converter.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Browsers ignore these meta tags for HTTP caching; the real no-cache header
+         for this page is set in firebase.json ("headers"). Kept as a harmless hint. -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>AnmolLipi to Unicode Converter</title>
+
+    <!-- External Libraries -->
+    <script defer="" src="lib.js"></script>
+
+    <style>
+        
+        /* AnmolLipi (ASCII Gurmukhi) — bold version only (AnmolLipiThick from the Typing folder).
+           The regular Typing/AnmolLipi.ttf is intentionally not used. */
+        
+        
+        
+
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --sub: #475569;
+            --brand: #3b82f6;
+            --brand-2: #2563eb;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 10px 25px rgba(15, 23, 42, .08);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }  /* so .btn's display can't un-hide hidden buttons */
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+            color: var(--text);
+            background:
+                radial-gradient(1200px 700px at 100% -50%, rgba(59, 130, 246, .08) 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 120%, rgba(16, 185, 129, .05) 0%, transparent 55%),
+                var(--bg);
+            padding: 12px 16px;
+            min-height: 100vh;
+        }
+
+        /* Full screen width */
+        .container { max-width: none; margin: 0 auto; }
+
+        /* Compact one-row header so the two boxes are visible on the first screen */
+        .header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px; flex-wrap: wrap; gap: 8px 16px;
+        }
+        .logo-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .logo-link { display: inline-flex; line-height: 0; flex: none; }
+
+        .title { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--text); }
+
+        .nav-buttons { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+        /* Instructions pop-over (ℹ️ ਨਿਰਦੇਸ਼) */
+        .help { position: relative; }
+        .help summary { list-style: none; user-select: none; }
+        .help summary::-webkit-details-marker { display: none; }
+        .help[open] summary { border-color: var(--brand); background: #f0f9ff; }
+        .help-panel {
+            position: absolute; right: 0; top: calc(100% + 6px); z-index: 1001;
+            width: min(340px, calc(100vw - 32px));
+            background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; box-shadow: var(--shadow);
+            padding: 12px 14px; color: #92400e; font-size: 15px; line-height: 1.6;
+        }
+        .help-panel ol { margin: 6px 0 0; padding-left: 20px; }
+
+        .btn {
+            appearance: none; border: 1px solid var(--border); background: #ffffff; color: var(--text);
+            padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: .2s ease;
+            text-decoration: none; display: inline-block;
+        }
+        .btn:hover { border-color: #cbd5e1; transform: translateY(-1px); color: var(--text); }
+        .btn.brand { background: linear-gradient(180deg, var(--brand), var(--brand-2)); border-color: #1d4ed8; color: #fff; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            box-shadow: var(--shadow); margin-bottom: 16px;
+        }
+        .card-header {
+            background: var(--brand); color: white; padding: 16px 20px; font-weight: 600;
+            /* match the card's 16px corners (minus its 1px border) so the blue
+               header doesn't poke out past the card's rounded corners */
+            border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; font-size: 20px;
+        }
+        .card-header.with-action {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .card-body { padding: 16px; }
+
+        /* Font / conversion picker: pills inside the converter card's blue header bar */
+        .mode-bar {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+            padding: 10px 16px; font-size: 16px;
+        }
+        .font-select-wrap { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+        .font-select-wrap select {
+            font: inherit; font-size: 14px; font-weight: 600; color: var(--brand-2); background: #fff;
+            border: 1.5px solid #fff; border-radius: 8px; padding: 4px 8px; cursor: pointer;
+        }
+        .font-select-wrap select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .radio-item {
+            display: flex; align-items: center; gap: 6px; padding: 5px 12px;
+            border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 999px; color: #fff;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .radio-item:hover { border-color: #fff; background: rgba(255, 255, 255, .15); }
+        .radio-item.selected { border-color: #fff; background: #fff; color: var(--brand-2); }
+        .radio-item input[type="radio"] { margin: 0; accent-color: var(--brand-2); cursor: pointer; }
+        .radio-item label { cursor: pointer; font-weight: 600; font-size: 14px; }
+
+        /* Two-column layout for textareas on larger screens */
+        .textarea-container {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+        }
+
+        .textarea-group { display: flex; flex-direction: column; min-width: 0; }
+
+        .textarea-label { font-weight: 600; margin: 0; color: var(--text); }
+
+        .textarea-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 34px;
+            margin-bottom: 6px;
+        }
+
+        textarea {
+            width: 100%;
+            /* Leaves room on the first screen for the history list under the boxes. Longer text
+               scrolls inside the box, so the list stays in view; drag the corner for a taller box. */
+            min-height: 100px;
+            height: clamp(160px, calc(100vh - 560px), 520px);
+            height: clamp(160px, calc(100svh - 560px), 520px);
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 18px;
+            line-height: 1.6;
+            font-family: inherit;
+            transition: border-color 0.2s;
+         
+            overflow: auto;
+        }
+        textarea:focus { outline: none; border-color: var(--brand); }
+
+        /* Live character / word counts under each box */
+        .text-stats {
+            display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px;
+            font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums;
+        }
+        .text-stats b { color: var(--text); font-weight: 600; }
+
+        .copy-wrap, .header-buttons { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+        .textarea-header.align-start { justify-content: flex-start; }
+        /* Source title + "copy Unicode" tick, side by side (wraps on narrow screens) */
+        .label-with-toggle { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+        .copy-unicode-toggle {
+            display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+            border: 1px solid var(--border); border-radius: 999px; background: #fff;
+            font-size: 13px; font-weight: 600; color: var(--sub); white-space: nowrap; cursor: pointer;
+            user-select: none; transition: .2s ease;
+        }
+        .copy-unicode-toggle:hover { border-color: var(--accent); }
+        .copy-unicode-toggle:has(input:checked) { border-color: var(--accent); background: #ecfdf5; color: #047857; }
+        .copy-unicode-toggle input { margin: 0; width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+        /* Keep both columns lined up (header / box / counts) even when one header wraps to
+           two lines, so the two boxes always start at the same height */
+        @supports (grid-template-rows: subgrid) {
+            .textarea-group { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+            .textarea-group > .textarea-header { align-self: end; }
+        }
+
+        /* Voice typing */
+        .textarea-group { position: relative; }
+        .mic-button.listening {
+            background: var(--danger); border-color: #dc2626; color: #fff;
+            animation: mic-pulse 1.2s ease-in-out infinite;
+        }
+        @keyframes mic-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .45); }
+            50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+        }
+        /* Voice typing problems only (the spoken words themselves are typed into the box) */
+        .mic-status {
+            position: absolute; left: 10px; right: 10px; bottom: 32px; z-index: 2;
+            padding: 6px 12px; border-radius: 10px; background: rgba(254, 242, 242, .96);
+            border: 1px solid #fecaca; color: #991b1b; font-size: 15px; line-height: 1.5;
+            font-family: AnmolUni, NotoGurmukhi, ui-sans-serif, system-ui, sans-serif;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+        }
+        .mic-status.error { background: #fff7ed; border-color: #fdba74; color: #9a3412; white-space: normal; }
+        .copy-button { background: var(--accent); color: white; border: 1px solid var(--accent); }
+        .copy-button:hover { background: #059669; color: white; }
+
+        .unicode-chart {
+            /* as many tiles per row as the (now full-width) screen fits */
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin-top: 16px;
+        }
+        .unicode-char {
+            padding: 12px; text-align: center; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 24px; font-family: 'Noto Sans Gurmukhi', serif; cursor: pointer; transition: all 0.2s ease;
+        }
+        .unicode-char:hover, .unicode-char:focus-visible { background: #f0f9ff; border-color: var(--brand); outline: none; }
+        .unicode-char.copied { background: #dbeafe; border-color: var(--brand); }
+        .unicode-char.copy-failed { background: #fee2e2; border-color: var(--danger); }
+
+        /* Recent history (last 50 conversions, saved in this browser) */
+        .history-count { font-size: 14px; font-weight: 500; opacity: .85; }
+        .history-hint { margin: 0 0 12px 0; color: var(--sub); font-size: 14px; }
+        /* No inner scroll box (it trapped the mouse wheel so the page wouldn't scroll);
+           instead only the 10 newest show until "Show all" is pressed */
+        .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .history-more { margin-top: 10px; width: 100%; }
+        .history-item { display: flex; align-items: stretch; gap: 8px; }
+        .history-load {
+            flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left;
+            padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+            color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s ease, background .2s ease;
+        }
+        .history-load:hover, .history-load:focus-visible { border-color: var(--brand); background: #f0f9ff; outline: none; }
+        .history-load.current { border-color: var(--brand); box-shadow: inset 3px 0 0 var(--brand); }
+        .history-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--sub); }
+        .history-mode { background: #dbeafe; color: #1e40af; border-radius: 999px; padding: 2px 8px; font-weight: 600; font-size: 12px; }
+        /* First lines of the text, never taller than 3 lines (long lines wrap, then clip with …) */
+        .history-preview {
+            font-size: 17px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere;
+            display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+            overflow: hidden; max-height: 4.5em;
+        }
+        .history-del {
+            flex: none; width: 44px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+            color: var(--sub); font-size: 16px; cursor: pointer; transition: .2s ease;
+        }
+        .history-del:hover, .history-del:focus-visible { border-color: var(--danger); color: var(--danger); background: #fef2f2; outline: none; }
+        .history-empty { margin: 0; color: var(--sub); }
+        .btn.on-brand { background: rgba(255, 255, 255, .15); color: #fff; border-color: rgba(255, 255, 255, .5); }
+        .btn.on-brand:hover { background: rgba(255, 255, 255, .28); color: #fff; border-color: #fff; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        .copied-message { display: none; color: var(--accent); font-weight: 600; font-size: 14px; }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .logo { width: 40px; height: 40px; }
+            .title { font-size: 18px; }
+            .nav-buttons .btn.small { padding: 5px 9px; font-size: 13px; }
+            /* Blue bar on phones: font picker on its own row, then the 3 conversions as
+               equal tiles in one row (radio dots hidden — the white tile shows the choice) */
+            .mode-bar { padding: 8px 10px; gap: 8px; }
+            .font-select-wrap { width: 100%; }
+            .font-select-wrap select { flex: 1; min-width: 0; }
+            .radio-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+            .radio-item { position: relative; justify-content: center; text-align: center; padding: 4px 6px; border-radius: 10px; }
+            .radio-item input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+            .radio-item:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
+            .radio-item label { font-size: 12.5px; line-height: 1.25; }
+            .card-body { padding: 10px; }
+            .textarea-container { grid-template-columns: 1fr; gap: 10px; }
+            .textarea-header { min-height: 30px; margin-bottom: 4px; }
+            .textarea-label { font-size: 15px; line-height: 1.3; }
+            /* boxes are stacked on phones: shorter still, so the history list shows below them */
+            textarea {
+                padding: 10px 12px;
+                height: clamp(110px, calc((100vh - 620px) / 2), 300px);
+                height: clamp(110px, calc((100svh - 620px) / 2), 300px);
+            }
+        }
+        /* Chart image: centered at its own size (595px) so it stays sharp on wide screens */
+        .fullwidth-img {
+            display: block;
+            width: 100%;
+            max-width: 595px;
+            margin-left: auto;
+            margin-right: auto;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Buttons */
+        .btn.small { padding: 6px 10px; font-size: 14px; }
+        .btn.danger { background: var(--danger); color: #fff; border-color: #dc2626; }
+        .btn.danger:hover { background: #dc2626; }
+
+        /* Floating reset button */
+        .floating-reset {
+            position: fixed;
+            right: 20px;      /* was 150px/150px, which sat on top of the text boxes */
+            bottom: 20px;
+            z-index: 1000;
+            border-radius: 9999px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+        }
+        @media (max-width: 768px) {
+            .floating-reset { right: 12px; bottom: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Compact one-row header: logo + title left; Typing link + instructions right -->
+        <header class="header">
+            <div class="logo-title">
+              <!-- Logo opens the SGPC website in a new tab (so text in the boxes isn't lost) -->
+              
+              <h1 class="title" id="pageTitle">ਅਨਮੋਲ ਲਿਪੀ ਤੋਂ ਯੂਨੀਕੋਡ ਕਨਵਰਟਰ</h1>
+            </div>
+            <div class="nav-buttons">
+              
+              <!-- Instructions live in a small pop-over so they don't push the boxes down -->
+              <details class="help" id="helpBox">
+                <summary class="btn small" title="ਵਰਤੋਂ ਦੇ ਨਿਰਦੇਸ਼ (How to use)">ℹ️ ਨਿਰਦੇਸ਼</summary>
+                <div class="help-panel">
+                  <strong>ਵਰਤੋਂ ਦੇ ਨਿਰਦੇਸ਼</strong>
+                  <ol>
+                    <li>ਨੀਲੀ ਪੱਟੀ ਵਿੱਚੋਂ ਫੌਂਟ (ਅਨਮੋਲ ਲਿਪੀ / ਗੁਰਬਾਣੀ ਅੱਖਰ) ਅਤੇ ਕਨਵਰਜ਼ਨ ਚੁਣੋ</li>
+                    <li>ਪਹਿਲੇ ਖਾਨੇ ਵਿੱਚ ਆਪਣੀ ਲਿਖਤ ਪੇਸਟ ਕਰੋ</li>
+                    <li>ਤਬਦੀਲ ਹੋਈ ਲਿਖਤ ਨਤੀਜੇ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਦਿਖਾਈ ਜਾਵੇਗੀ — “ਕਾਪੀ ਕਰੋ” ਦਬਾਓ</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+        </header>
+
+        <!-- Floating Reset Button for quick access -->
+        <button id="floatingResetButton" class="btn danger floating-reset" title="Clear both boxes">Reset</button>
+
+        <div class="card converter-card">
+            <!-- Font / conversion picker sits in the card's header bar (was a separate card) -->
+            <div class="card-header mode-bar">
+                <!-- ASCII Gurmukhi font used on the non-Unicode side (default AnmolLipi) -->
+                <label class="font-select-wrap" for="fontSelect">ਫੌਂਟ:
+                    <select id="fontSelect" autocomplete="off" title="ਫੌਂਟ ਚੁਣੋ (Choose font)">
+                        <option value="anmollipi" selected="">AnmolLipi (ਅਨਮੋਲ ਲਿਪੀ)</option>
+                        <option value="gurbaniakhar">GurbaniAkhar (ਗੁਰਬਾਣੀ ਅੱਖਰ)</option>
+                    </select>
+                </label>
+                <div class="radio-group" role="radiogroup" aria-label="ਕਨਵਰਜ਼ਨ ਚੁਣੋ">
+                    <!-- Default checked. Mode changes are wired in JS (radio "change" + tile click) -->
+                    <div class="radio-item selected" id="ri_g2u">
+                        <input type="radio" name="conversion_type" value="gurbaniakhar_to_unicode" id="gurbaniakhar_to_unicode" checked="">
+                        <label for="gurbaniakhar_to_unicode">AnmolLipi → Unicode</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="conversion_type" value="unicode_to_gurbaniakhar" id="unicode_to_gurbaniakhar">
+                        <label for="unicode_to_gurbaniakhar">Unicode → AnmolLipi</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="conversion_type" value="unicode_to_transliterate" id="unicode_to_transliterate">
+                        <label for="unicode_to_transliterate">Unicode → English</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="textarea-container">
+                    <div class="textarea-group">
+                        <div class="textarea-header">
+                            <span class="label-with-toggle">
+                                <span id="sourceLabel" class="textarea-label">ਅਨਮੋਲ ਲਿਪੀ ਲਿਖਤ (ਇੱਥੇ ਪੇਸਟ ਕਰੋ)</span>
+                                <!-- Ticked: this box's 📋 Copy copies the Unicode result instead of the AnmolLipi codes.
+                                     Only shown in AnmolLipi → Unicode (in the other modes this box is already Unicode). -->
+                                <label id="copyUnicodeWrap" class="copy-unicode-toggle" title="ਟਿੱਕ ਹੋਵੇ ਤਾਂ ਇਸ ਪਾਸੇ ਦਾ 📋 Copy ਬਟਨ ਯੂਨੀਕੋਡ ਲਿਖਤ ਕਾਪੀ ਕਰੇਗਾ (When ticked, this side's Copy button copies the Unicode text)">
+                                    <input type="checkbox" id="copyUnicodeToggle"> ਯੂਨੀਕੋਡ ਕਾਪੀ
+                                </label>
+                            </span>
+                            <span class="header-buttons">
+                                <!-- Voice typing (Punjabi). Shown only in browsers that support speech recognition. -->
+                                <button id="micButton" type="button" class="btn small mic-button" title="Type by voice in Punjabi. The browser's speech service (Google in Chrome) turns your speech into text. Pause for about a second to end a sentence with ।">🎤 Mic</button>
+                                <button id="resetButton" class="btn danger small" title="Clear both boxes">Reset</button>
+                                <!-- Copies this box exactly as typed (e.g. AnmolLipi codes), not the Unicode result -->
+                                <button id="copySourceButton" type="button" class="btn small copy-button" title="Copy the text in this box exactly as it is (plain text, not converted to Unicode)">📋 Copy</button>
+                            </span>
+                        </div>
+                        <textarea id="sourceText" placeholder="ਅਨਮੋਲ ਲਿਪੀ ਫੌਂਟ ਵਾਲੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ..." style="font-family: AnmolLipi, GurbaniAkhar, monospace;"></textarea>
+                        <div id="micStatus" class="mic-status" aria-live="polite" hidden=""></div>
+                        <div id="sourceStats" class="text-stats" aria-live="polite"><span title="Characters, spaces included (line breaks not counted)">Characters: <b>0</b></span><span title="Characters without spaces">Without spaces: <b>0</b></span><span title="Words (separated by spaces or new lines)">Words: <b>0</b></span><span title="Lines with text">Lines: <b>0</b></span></div>
+                    </div>
+                    <div class="textarea-group">
+                        <!-- Copy button sits on the left, right after the label -->
+                        <div class="textarea-header align-start">
+                            <div id="destinationLabel" class="textarea-label">ਯੂਨੀਕੋਡ ਲਿਖਤ (ਨਤੀਜਾ)</div>
+                            <span class="copy-wrap">
+                                <button id="copyButton" class="btn small copy-button">📋 ਕਾਪੀ ਕਰੋ</button>
+                                <span id="copiedMessage" class="copied-message" style="display: none;">✅ ਕਾਪੀ ਹੋ ਗਿਆ!</span>
+                            </span>
+                        </div>
+                        <textarea id="destinationText" readonly="" placeholder="ਯੂਨੀਕੋਡ ਵਿੱਚ ਤਬਦੀਲ ਹੋਈ ਲਿਖਤ ਇੱਥੇ ਦਿਖਾਈ ਜਾਵੇਗੀ..." style="font-family: AnmolUni, NotoGurmukhi, serif;"></textarea>
+                        <div id="destinationStats" class="text-stats" aria-live="polite"><span title="Characters, spaces included (line breaks not counted)">Characters: <b>0</b></span><span title="Characters without spaces">Without spaces: <b>0</b></span><span title="Words (separated by spaces or new lines)">Words: <b>0</b></span><span title="Lines with text">Lines: <b>0</b></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent history: last 50 conversions, kept in this browser across visits -->
+        <div class="card" id="historyCard">
+            <div class="card-header with-action">
+                <span>ਪਿਛਲੀਆਂ ਖੋਜਾਂ <span id="historyCount" class="history-count">(0/50)</span></span>
+                <button id="clearHistoryButton" type="button" class="btn small on-brand" title="Delete all saved history" disabled="">ਸਭ ਮਿਟਾਓ</button>
+            </div>
+            <div class="card-body">
+                <p id="historyHint" class="history-hint">ਤੁਹਾਡੀਆਂ ਆਖਰੀ 50 ਲਿਖਤਾਂ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਪਣੇ-ਆਪ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਕਿਸੇ ਉੱਤੇ ਕਲਿੱਕ ਕਰਕੇ ਇੱਕ ਵਾਰ ਵਿੱਚ ਮੁੜ ਲੋਡ ਕਰੋ।</p>
+                <ul id="historyList" class="history-list"></ul>
+                <button id="historyMoreButton" type="button" class="btn small history-more" hidden="">▼ Show all 0 (-10 more)</button>
+                <p id="historyEmpty" class="history-empty" style="display: block;">ਅਜੇ ਕੋਈ ਇਤਿਹਾਸ ਨਹੀਂ। ਜੋ ਵੀ ਤੁਸੀਂ ਕਨਵਰਟ ਕਰੋਗੇ, ਉਹ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗਾ।</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">ਅੱਖਰਮਾਲਾ</div>
+            <div class="card-body">
+                <!-- Full-width chart image (dummy). Replace src with your image path -->
+             
+                <p style="margin-bottom: 16px; color: var(--sub);">ਜੇਕਰ ਕੋਈ ਅੱਖਰ ਗਲਤ ਤਬਦੀਲ ਹੋਇਆ ਹੈ ਤਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਅੱਖਰਾਂ ਵਿੱਚੋਂ ਸਹੀ ਅੱਖਰ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਕਾਪੀ ਕਰ ਸਕਦੇ ਹੋ:</p>
+                <div class="unicode-chart" style="font-family: AnmolLipi, GurbaniAkhar, monospace;"><div class="unicode-char" title="ੳ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">a</div><div class="unicode-char" title="ਅ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">A</div><div class="unicode-char" title="ੲ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">e</div><div class="unicode-char" title="ਸ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">s</div><div class="unicode-char" title="ਹ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">h</div><div class="unicode-char" title="ਕ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">k</div><div class="unicode-char" title="ਖ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">K</div><div class="unicode-char" title="ਗ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">g</div><div class="unicode-char" title="ਘ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">G</div><div class="unicode-char" title="ਙ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">|</div><div class="unicode-char" title="ਚ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">c</div><div class="unicode-char" title="ਛ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">C</div><div class="unicode-char" title="ਜ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">j</div><div class="unicode-char" title="ਝ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">J</div><div class="unicode-char" title="ਞ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">\</div><div class="unicode-char" title="ਟ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">t</div><div class="unicode-char" title="ਠ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">T</div><div class="unicode-char" title="ਡ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">f</div><div class="unicode-char" title="ਢ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">F</div><div class="unicode-char" title="ਣ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">x</div><div class="unicode-char" title="ਤ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">q</div><div class="unicode-char" title="ਥ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">Q</div><div class="unicode-char" title="ਦ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">d</div><div class="unicode-char" title="ਧ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">D</div><div class="unicode-char" title="ਨ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">n</div><div class="unicode-char" title="ਪ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">p</div><div class="unicode-char" title="ਫ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">P</div><div class="unicode-char" title="ਬ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">b</div><div class="unicode-char" title="ਭ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">B</div><div class="unicode-char" title="ਮ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">m</div><div class="unicode-char" title="ਯ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">X</div><div class="unicode-char" title="ਰ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">r</div><div class="unicode-char" title="ਲ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">l</div><div class="unicode-char" title="ਵ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">v</div><div class="unicode-char" title="ੜ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">V</div><div class="unicode-char" title="ਸ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">S</div><div class="unicode-char" title="ਖ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">^</div><div class="unicode-char" title="ਗ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">Z</div><div class="unicode-char" title="ਜ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">z</div><div class="unicode-char" title="ਫ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">&amp;</div><div class="unicode-char" title="ਲ਼" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">L</div><div class="unicode-char" title="ੴ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">&lt;&gt;</div><div class="unicode-char" title="☬" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">Ç</div><div class="unicode-char" title="ਿ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">i</div><div class="unicode-char" title="ੀ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">I</div><div class="unicode-char" title="ੁ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">u</div><div class="unicode-char" title="ੂ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">U</div><div class="unicode-char" title="ੇ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">y</div><div class="unicode-char" title="ੈ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">Y</div><div class="unicode-char" title="ਾ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">w</div><div class="unicode-char" title="ਂ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">N</div><div class="unicode-char" title="ੰ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">M</div><div class="unicode-char" title="ੋ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">o</div><div class="unicode-char" title="ੌ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">O</div><div class="unicode-char" title="ੱ" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">`</div><div class="unicode-char" title="੧" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">1</div><div class="unicode-char" title="੨" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">2</div><div class="unicode-char" title="੩" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">3</div><div class="unicode-char" title="੪" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">4</div><div class="unicode-char" title="੫" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">5</div><div class="unicode-char" title="੬" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">6</div><div class="unicode-char" title="੭" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">7</div><div class="unicode-char" title="੮" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">8</div><div class="unicode-char" title="੯" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">9</div><div class="unicode-char" title="੦" role="button" tabindex="0" style="font-family: AnmolLipi, GurbaniAkhar, monospace;">0</div></div>
+                <img id="chartImage" class="fullwidth-img" src="chart.jpg" alt="Chart Placeholder" style="margin-bottom: 16px;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedConversion = 'gurbaniakhar_to_unicode'; // default
+
+        // Valid conversion modes. (Internal names say "gurbaniakhar" for history compatibility;
+        // they mean "the chosen ASCII font" — AnmolLipi or GurbaniAkhar.)
+        const MODE_LABELS = {
+            gurbaniakhar_to_unicode: 'ASCII → Unicode',
+            unicode_to_gurbaniakhar: 'Unicode → ASCII',
+            unicode_to_transliterate: 'Unicode → English'
+        };
+
+        // ASCII Gurmukhi fonts. Both use the same letter codes (ੴ = <>, ਞ = \ …), so the
+        // conversion is identical — the choice only changes how the ASCII side is shown.
+        const ASCII_FONTS = {
+            anmollipi:    { name: 'AnmolLipi',    pa: 'ਅਨਮੋਲ ਲਿਪੀ',  css: 'AnmolLipi, GurbaniAkhar, monospace' },
+            gurbaniakhar: { name: 'GurbaniAkhar', pa: 'ਗੁਰਬਾਣੀ ਅੱਖਰ', css: 'GurbaniAkhar, AnmolLipi, monospace' }
+        };
+        const DEFAULT_FONT = 'anmollipi';
+        const LEGACY_FONT = 'gurbaniakhar';  // history saved before the font picker existed
+        let selectedFont = DEFAULT_FONT;
+
+        function asciiFont(key) { return ASCII_FONTS[key || selectedFont] || ASCII_FONTS[DEFAULT_FONT]; }
+
+        function modeLabel(mode, fontKey) {
+            const f = asciiFont(fontKey);
+            if (mode === 'gurbaniakhar_to_unicode') return f.name + ' → Unicode';
+            if (mode === 'unicode_to_gurbaniakhar') return 'Unicode → ' + f.name;
+            return 'Unicode → English';
+        }
+
+        // Switch the ASCII font everywhere: picker, pills, title, box fonts, labels, chart
+        function setFont(fontKey) {
+            if (!ASCII_FONTS[fontKey]) fontKey = DEFAULT_FONT;
+            selectedFont = fontKey;
+            const f = asciiFont();
+            const select = document.getElementById('fontSelect');
+            if (select && select.value !== fontKey) select.value = fontKey;
+            document.querySelector('label[for="gurbaniakhar_to_unicode"]').textContent = modeLabel('gurbaniakhar_to_unicode');
+            document.querySelector('label[for="unicode_to_gurbaniakhar"]').textContent = modeLabel('unicode_to_gurbaniakhar');
+            document.getElementById('pageTitle').textContent = f.pa + ' ਤੋਂ ਯੂਨੀਕੋਡ ਕਨਵਰਟਰ';
+            document.title = f.name + ' to Unicode Converter';
+            updateFontStyles(selectedConversion);
+            updateLabels(selectedConversion);
+            renderCharChart();
+            if (document.getElementById('sourceText').value.trim()) {
+                convertText();
+                scheduleHistorySave();
+            }
+        }
+
+        // ---------- Conversion library (gurmukhi-utils, loaded with defer) ----------
+        const PAGE_START = Date.now();
+        const LIB_WAIT_LIMIT_MS = 10000; // stop polling after 10s if the CDN never loads
+        let convertRetryTimer = null;
+        let chartRetryTimer = null;
+
+        function libReady() {
+            return typeof window.toUnicode === 'function'
+                && typeof window.toAscii === 'function'
+                && typeof window.toEnglish === 'function';
+        }
+        function libTimedOut() { return Date.now() - PAGE_START > LIB_WAIT_LIMIT_MS; }
+
+        function selectConversion(conversionType) {
+            if (!MODE_LABELS[conversionType]) return;
+            if (conversionType !== selectedConversion) restartPhrase();  // the box's format changes
+            selectedConversion = conversionType;
+
+            // Update radio selection UI state
+            document.querySelectorAll('.radio-item').forEach(item => item.classList.remove('selected'));
+            const radioEl = document.getElementById(conversionType);
+            if (radioEl) {
+                radioEl.checked = true;
+                radioEl.parentElement.classList.add('selected');
+            }
+
+            // Update fonts
+            updateFontStyles(conversionType);
+
+            // Update labels/placeholders
+            updateLabels(conversionType);
+
+            // Rebuild the helper character chart to match selected mode
+            renderCharChart();
+
+            // Re-convert if source has content (and remember the new mode in history)
+            const sourceText = document.getElementById('sourceText').value.trim();
+            if (sourceText) {
+                convertText();
+                scheduleHistorySave();
+            }
+        }
+
+        function updateFontStyles(conversionType) {
+            const sourceTextarea = document.getElementById('sourceText');
+            const destinationTextarea = document.getElementById('destinationText');
+
+            switch (conversionType) {
+                case 'gurbaniakhar_to_unicode':
+                    sourceTextarea.style.fontFamily = asciiFont().css;
+                    destinationTextarea.style.fontFamily = 'AnmolUni, NotoGurmukhi, serif';
+                    break;
+                case 'unicode_to_gurbaniakhar':
+                    sourceTextarea.style.fontFamily = 'AnmolUni, NotoGurmukhi, serif';
+                    destinationTextarea.style.fontFamily = asciiFont().css;
+                    break;
+                case 'unicode_to_transliterate':
+                    sourceTextarea.style.fontFamily = 'AnmolUni, NotoGurmukhi, serif';
+                    destinationTextarea.style.fontFamily = 'inherit';
+                    break;
+            }
+        }
+
+        // Clear both textareas and UI state
+        function clearAllFields() {
+            const sourceText = document.getElementById('sourceText');
+            const destinationText = document.getElementById('destinationText');
+            const copiedMessage = document.getElementById('copiedMessage');
+
+            if (sourceText) sourceText.value = '';
+            boxReplaced('');
+            if (destinationText) destinationText.value = '';
+            if (copiedMessage) copiedMessage.style.display = 'none';
+            if (sourceText) {
+                refreshCounts(sourceText);
+                sourceText.focus();
+            }
+            if (destinationText) refreshCounts(destinationText);
+        }
+
+        // Best-effort clear of Cache Storage / service workers for this origin.
+        // NOTE: this used to also run localStorage.clear() + sessionStorage.clear() on every
+        // load, which wiped saved data for the WHOLE site (including the Typing pages) and
+        // would have erased the history below. Storage is no longer touched here.
+        async function clearCaches() {
+            try {
+                if ('caches' in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map(k => caches.delete(k)));
+                }
+            } catch (e) { /* ignore */ }
+            try {
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.unregister()));
+                }
+            } catch (e) { /* ignore */ }
+        }
+
+        function updateLabels(conversionType) {
+            const sourceLabel = document.getElementById('sourceLabel');
+            const destinationLabel = document.getElementById('destinationLabel');
+            const sourceTextarea = document.getElementById('sourceText');
+            const destinationTextarea = document.getElementById('destinationText');
+
+            const fontPa = asciiFont().pa;   // ਅਨਮੋਲ ਲਿਪੀ / ਗੁਰਬਾਣੀ ਅੱਖਰ
+            switch (conversionType) {
+                case 'gurbaniakhar_to_unicode':
+                    sourceLabel.textContent = fontPa + ' ਲਿਖਤ (ਇੱਥੇ ਪੇਸਟ ਕਰੋ)';
+                    destinationLabel.textContent = 'ਯੂਨੀਕੋਡ ਲਿਖਤ (ਨਤੀਜਾ)';
+                    sourceTextarea.placeholder = fontPa + ' ਫੌਂਟ ਵਾਲੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ...';
+                    destinationTextarea.placeholder = 'ਯੂਨੀਕੋਡ ਵਿੱਚ ਤਬਦੀਲ ਹੋਈ ਲਿਖਤ ਇੱਥੇ ਦਿਖਾਈ ਜਾਵੇਗੀ...';
+                    break;
+                case 'unicode_to_gurbaniakhar':
+                    sourceLabel.textContent = 'ਯੂਨੀਕੋਡ ਲਿਖਤ (ਇੱਥੇ ਪੇਸਟ ਕਰੋ)';
+                    destinationLabel.textContent = fontPa + ' ਲਿਖਤ (ਨਤੀਜਾ)';
+                    sourceTextarea.placeholder = 'ਯੂਨੀਕੋਡ ਗੁਰਮੁਖੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ...';
+                    destinationTextarea.placeholder = fontPa + ' ਫੌਂਟ ਵਿੱਚ ਤਬਦੀਲ ਲਿਖਤ ਇੱਥੇ ਦਿਖਾਈ ਜਾਵੇਗੀ...';
+                    break;
+                case 'unicode_to_transliterate':
+                    sourceLabel.textContent = 'ਯੂਨੀਕੋਡ ਲਿਖਤ (ਇੱਥੇ ਪੇਸਟ ਕਰੋ)';
+                    destinationLabel.textContent = 'ਅੰਗਰੇਜ਼ੀ ਲਿਪਾਂਤਰ (ਨਤੀਜਾ)';
+                    sourceTextarea.placeholder = 'ਯੂਨੀਕੋਡ ਗੁਰਮੁਖੀ ਲਿਖਤ ਇੱਥੇ ਪੇਸਟ ਕਰੋ...';
+                    destinationTextarea.placeholder = 'ਅੰਗਰੇਜ਼ੀ ਲਿਪਾਂਤਰ ਇੱਥੇ ਦਿਖਾਈ ਜਾਵੇਗਾ...';
+                    break;
+            }
+            updateCopySourceUi();
+        }
+
+        // ---------- "ਯੂਨੀਕੋਡ ਕਾਪੀ" tick next to the source title ----------
+        // Ticked (and the source box holds AnmolLipi/GurbaniAkhar): the source box's 📋 Copy
+        // copies the Unicode text instead of the font codes. Remembered in this browser.
+        const COPY_UNICODE_KEY = 'gurbaniConverter.copySourceAsUnicode.v1';
+
+        function copySourceAsUnicode() {
+            return selectedConversion === 'gurbaniakhar_to_unicode'
+                && document.getElementById('copyUnicodeToggle').checked;
+        }
+
+        function updateCopySourceUi() {
+            const wrap = document.getElementById('copyUnicodeWrap');
+            const btn = document.getElementById('copySourceButton');
+            if (!wrap || !btn) return;
+            // In the Unicode → … modes this box is already Unicode, so the tick isn't needed
+            wrap.hidden = selectedConversion !== 'gurbaniakhar_to_unicode';
+            btn.title = copySourceAsUnicode()
+                ? 'Copy this text as Unicode (the ਯੂਨੀਕੋਡ ਕਾਪੀ tick is on)'
+                : 'Copy the text in this box exactly as it is (plain text, not converted to Unicode)';
+        }
+
+        function initCopyUnicodeToggle() {
+            const box = document.getElementById('copyUnicodeToggle');
+            try { box.checked = localStorage.getItem(COPY_UNICODE_KEY) === '1'; } catch (e) { /* storage blocked */ }
+            box.addEventListener('change', () => {
+                try { localStorage.setItem(COPY_UNICODE_KEY, box.checked ? '1' : '0'); } catch (e) { /* storage blocked */ }
+                updateCopySourceUi();
+            });
+            updateCopySourceUi();
+        }
+
+        // Every place that changes a box's text calls this to refresh its character/word counts.
+        function refreshCounts(textarea) {
+            const statsId = { sourceText: 'sourceStats', destinationText: 'destinationStats' }[textarea.id];
+            if (statsId) renderStats(document.getElementById(statsId), textarea.value);
+        }
+
+        // ---------- Exact character / word counts ----------
+        // chars   = every character, spaces included, line breaks not counted (same as MS Word).
+        //           Counted per Unicode code point, so ਕਿ = 2 (ਕ + ਿ), and an ASCII GurbaniAkhar
+        //           source usually matches its Unicode result one-for-one.
+        // noSpace = chars minus all spaces/tabs.
+        // words   = groups of characters separated by spaces or new lines (same rule as
+        //           MS Word / Google Docs, so a verse number like ॥੧॥ counts as one word).
+        // lines   = lines that have some text on them.
+        function countText(text) {
+            const noBreaks = text.replace(/\r?\n|\r/g, '');
+            return {
+                chars: Array.from(noBreaks).length,
+                noSpace: Array.from(text.replace(/\s+/gu, '')).length,
+                words: text.split(/\s+/u).filter(Boolean).length,
+                lines: text.split(/\r?\n|\r/).filter(l => l.trim()).length
+            };
+        }
+
+        function formatCount(n) { return n.toLocaleString('en-IN'); }
+
+        function renderStats(el, text) {
+            if (!el) return;
+            const c = countText(text);
+            el.replaceChildren();
+            [['Characters', c.chars, 'Characters, spaces included (line breaks not counted)'],
+             ['Without spaces', c.noSpace, 'Characters without spaces'],
+             ['Words', c.words, 'Words (separated by spaces or new lines)'],
+             ['Lines', c.lines, 'Lines with text']].forEach(([label, n, tip]) => {
+                const span = document.createElement('span');
+                span.title = tip;
+                const b = document.createElement('b');
+                b.textContent = formatCount(n);
+                span.append(label + ': ', b);
+                el.appendChild(span);
+            });
+        }
+
+
+        // Base list of reference characters (Unicode) to display in the chart
+        const UNICODE_CHAR_LIST = [
+            'ੳ','ਅ','ੲ','ਸ','ਹ','ਕ','ਖ','ਗ','ਘ','ਙ','ਚ','ਛ','ਜ','ਝ','ਞ','ਟ','ਠ','ਡ','ਢ','ਣ','ਤ','ਥ','ਦ','ਧ','ਨ','ਪ','ਫ','ਬ','ਭ','ਮ','ਯ','ਰ','ਲ','ਵ','ੜ','ਸ਼','ਖ਼','ਗ਼','ਜ਼','ਫ਼','ਲ਼','ੴ','☬','ਿ','ੀ','ੁ','ੂ','ੇ','ੈ','ਾ','ਂ','ੰ','ੋ','ੌ','ੱ','੧','੨','੩','੪','੫','੬','੭','੮','੯','੦'
+        ];
+
+        // Build character chart according to selectedConversion
+        function renderCharChart() {
+            const container = document.querySelector('.unicode-chart');
+            if (!container) return;
+            clearTimeout(chartRetryTimer);
+
+            // If the user is converting from GurbaniAkhar -> Unicode, the source is ASCII,
+            // so show/copy ASCII in the helper chart. Otherwise show Unicode.
+            let isAsciiMode = selectedConversion === 'gurbaniakhar_to_unicode';
+
+            // If library not ready and we need conversion, retry shortly (give up after 10s
+            // and fall back to the Unicode chart instead of polling forever)
+            if (isAsciiMode && !libReady()) {
+                if (!libTimedOut()) {
+                    chartRetryTimer = setTimeout(renderCharChart, 100);
+                    return;
+                }
+                isAsciiMode = false;
+            }
+
+            const chartFont = isAsciiMode
+                ? asciiFont().css
+                : 'AnmolUni, NotoGurmukhi, serif';
+            container.style.fontFamily = chartFont;
+
+            // Build tiles with DOM APIs. (The old version built inline onclick="copyChar('…')"
+            // strings, which broke for ਞ — its ASCII form is a backslash — and put raw
+            // characters like & and <> straight into HTML.)
+            const frag = document.createDocumentFragment();
+            UNICODE_CHAR_LIST.forEach((uChar) => {
+                const value = isAsciiMode ? window.toAscii(uChar) : uChar;
+                const tile = document.createElement('div');
+                tile.className = 'unicode-char';
+                tile.style.fontFamily = chartFont;
+                tile.textContent = value;
+                tile.title = uChar;
+                tile.setAttribute('role', 'button');
+                tile.tabIndex = 0;
+                tile.addEventListener('click', () => copyChar(value, tile));
+                tile.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyChar(value, tile); }
+                });
+                frag.appendChild(tile);
+            });
+            container.replaceChildren(frag);
+        }
+
+        function convertText() {
+            const sourceText = document.getElementById('sourceText').value;
+            const destinationText = document.getElementById('destinationText');
+            clearTimeout(convertRetryTimer);
+
+            if (!selectedConversion) {
+                alert('ਪਹਿਲਾਂ ਕਨਵਰਸ਼ਨ ਟਾਈਪ ਚੁਣੋ');
+                return;
+            }
+
+            if (!sourceText.trim()) {
+                destinationText.value = '';
+                refreshCounts(destinationText);
+                return;
+            }
+
+            // Wait until library is loaded (one pending retry at a time, max 10s)
+            if (!libReady()) {
+                if (libTimedOut()) {
+                    destinationText.value = 'ਕਨਵਰਟਰ ਲੋਡ ਨਹੀਂ ਹੋਇਆ — ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਪੇਜ ਰੀਲੋਡ ਕਰੋ।\n(Converter library failed to load — check your connection and reload the page.)';
+                    refreshCounts(destinationText);
+                    return;
+                }
+                convertRetryTimer = setTimeout(convertText, 100);
+                return;
+            }
+
+            let convertedText = sourceText;
+            try {
+                switch (selectedConversion) {
+                    case 'gurbaniakhar_to_unicode':
+                        convertedText = window.toUnicode(sourceText);
+                        break;
+                    case 'unicode_to_gurbaniakhar':
+                        convertedText = window.toAscii(composeNukta(sourceText));  // ਸ਼ → S, not sæ
+                        break;
+                    case 'unicode_to_transliterate':
+                        convertedText = window.toEnglish(sourceText);
+                        break;
+                    default:
+                        convertedText = sourceText;
+                }
+            } catch (error) {
+                console.error('Conversion error:', error);
+                convertedText = 'Error: Conversion failed. Please check your input.';
+            }
+
+            destinationText.value = convertedText;
+            refreshCounts(destinationText);
+            followSourceScroll();
+        }
+
+        // The boxes scroll inside: keep the result at the same place as the source
+        function followSourceScroll() {
+            const src = document.getElementById('sourceText');
+            const dest = document.getElementById('destinationText');
+            const srcMax = src.scrollHeight - src.clientHeight;
+            const destMax = dest.scrollHeight - dest.clientHeight;
+            if (srcMax > 0 && destMax > 0) dest.scrollTop = destMax * src.scrollTop / srcMax;
+        }
+
+        // Clipboard with a fallback for browsers/contexts where the async API is blocked
+        async function copyToClipboard(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (e) { /* fall through to the legacy path */ }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '0';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            ta.remove();
+            return ok;
+        }
+
+        // Copy one chart character. (The old version read window.event inside a setTimeout,
+        // where it is undefined, so it threw and the tile stayed highlighted.)
+        function copyChar(char, el) {
+            return copyToClipboard(char).then((ok) => {
+                if (!el) return;
+                el.classList.remove('copied', 'copy-failed');
+                el.classList.add(ok ? 'copied' : 'copy-failed');
+                setTimeout(() => el.classList.remove('copied', 'copy-failed'), 400);
+            });
+        }
+
+        // ---------- Voice typing (🎤) ----------
+        // Speech recognition always returns Punjabi in Unicode. When the source box is in
+        // AnmolLipi/GurbaniAkhar mode we convert it with toAscii() first, so the spoken words
+        // appear in the chosen font and convert to Unicode in the result box as usual.
+        // Uses the browser's Web Speech API (Chrome/Edge/Safari; not Firefox). In Chrome the
+        // audio is sent to Google's speech service, so it needs internet.
+        const IS_ANDROID = /Android/i.test(navigator.userAgent);
+        function isEdge() { return /Edg\//.test(navigator.userAgent); }
+        function isFirefox() { return /Firefox\//.test(navigator.userAgent); }
+        // Works in every browser: phone/OS keyboards with a mic type Punjabi Unicode into the box,
+        // and the page converts it to the chosen font (see convertUnicodeInAsciiBox below).
+        const KEYBOARD_MIC_TIP = 'Or use your keyboard’s voice typing (e.g. the 🎤 on Gboard): speak Punjabi into the box and it is converted automatically.';
+        const MIC_LANGS = ['pa-IN', 'pa-Guru-IN'];   // try the next one if a code is rejected
+        let micRecognizer = null;
+        let micWanted = false;          // user wants to keep listening (auto-restart on pauses)
+        let micLangIndex = 0;
+        let micStarts = [];             // recent start times, to stop runaway restart loops
+        let dictationPos = null;        // where the next spoken words go in the source box
+        let insertingDictation = false;
+        let micStatusTimer = null;
+
+        // The phrase being spoken is typed into the source box straight away and corrected in
+        // place as the speech service makes up its mind: live = { start, end, words } is that
+        // part of the box. dictationRec is the recogniser allowed to write there.
+        let live = null;
+        let dictationRec = null;
+
+        // A pause in speaking ends the sentence with a dandi (।). The pause is counted from the
+        // last moment words were still arriving. Android listens one phrase at a time and
+        // restarts in between, so it waits longer there.
+        const PAUSE_DANDI_MS = IS_ANDROID ? 2000 : 1200;
+        const PAUSE_DANDI_MIN_WAIT_MS = 500;    // after the last words are final, always wait this long
+        let lastSpeechAt = 0;
+        let dandiTimer = null;
+        let dandiSpot = null;           // the box right after the last spoken words: { value, pos, mode }
+
+        // ---------- Clean-up of spoken Punjabi ----------
+        // Speech services send ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼ as two characters (letter + ਼). The converter
+        // then sometimes writes AnmolLipi "sæ" instead of "S" (ਗਣੇਸ਼ → gxysæ, ਕੋਸ਼ਿਸ਼ → koiSsæ,
+        // ਪੇਸ਼ਕਸ਼ਾਂ → pySksæW). As one character each (ਸ਼ = U+0A36) they always convert right.
+        function composeNukta(text) {
+            const joined = { 'ਸ': 'ਸ਼', 'ਖ': 'ਖ਼', 'ਗ': 'ਗ਼',
+                             'ਜ': 'ਜ਼', 'ਫ': 'ਫ਼', 'ਲ': 'ਲ਼' };
+            return String(text)
+                // ਼ typed after a vowel sign (ਸ + ਿ + ਼) belongs to the letter
+                .replace(/([ਸਖਗਜਫਲ])([ਾ-ੌ])਼/g, (m, c, v) => joined[c] + v)
+                .replace(/([ਸਖਗਜਫਲ])਼/g, (m, c) => joined[c]);
+        }
+
+        // Words the speech service gets wrong, and how they are written (left: what it hears,
+        // right: the correct word). Taken from a dictated report and the corrections made to it.
+        // Add more here; matching is by whole word.
+        const VOICE_WORD_FIXES = {
+            'ਬੇਦਬੀ': 'ਬੇਅਦਬੀ',
+            'ਬੇਦਬੀਆਂ': 'ਬੇਅਦਬੀਆਂ',
+            'ਮਾਫੀ': 'ਮੁਆਫੀ',
+            'ਮਾਫ਼ੀ': 'ਮੁਆਫੀ',
+            'ਮੁਾਫੀ': 'ਮੁਆਫੀ',
+            'ਮਿਲੇਦੇ': 'ਮਿਲਦੇ',
+            'ਅਲੋਟ': 'ਅਲਾਟ',
+            'ਸੁਪਰਵਾਈਜਰ': 'ਸੁਪਰਵਾਈਜ਼ਰ',
+            'ਸੁਪਰਵਾਈਜਰਾਂ': 'ਸੁਪਰਵਾਈਜ਼ਰਾਂ',
+            'ਗ੍ਰਫਤਾਰ': 'ਗ੍ਰਿਫਤਾਰ',
+            'ਗ੍ਰਫਤਾਰੀ': 'ਗ੍ਰਿਫਤਾਰੀ',
+            'ਮੁਅਤਲ': 'ਮੁਅੱਤਲ',
+            'ਮੁਹਾਈਆ': 'ਮੁਹੱਈਆ',
+            'ਇਤਰਾਜ': 'ਇਤਰਾਜ਼',
+            'ਭਿੱਟੇਵੰਡ': 'ਭਿੱਟੇਵੰਢ',
+            'ਭਿੱਟੇਵੱਢ': 'ਭਿੱਟੇਵੰਢ',
+            'ਭੁੱਟੇਵਾਡ': 'ਭਿੱਟੇਵੰਢ',
+            'ਜਗਹਾ': 'ਜਗ੍ਹਾ',
+            'ਮੀਹ': 'ਮੀਂਹ',
+            'ਅੰਡਰਗਰਾਊਂਡ': 'ਅੰਡਰ ਗਰਾਊਂਡ',
+            'ਡਾਈਵਰਟ': 'ਡਾਇਵਰਟ',
+            'ਕੈਬਨਟ': 'ਕੈਬੀਨਟ',
+            'ਜਿਲ੍ਾ': 'ਜ਼ਿਲ੍ਹਾ',
+            'ਜ਼ਿਲ੍ਾ': 'ਜ਼ਿਲ੍ਹਾ',
+            'ਜਿਲ੍ਹਾ': 'ਜ਼ਿਲ੍ਹਾ',
+            'ਪੁਨੀਸ਼': 'ਪੁਲਿਸ',
+            'ਸਤਿਕਾਰਵਾਈ': 'ਸਖਤ ਕਾਰਵਾਈ',
+            'ਅੰਸਰ': 'ਅਨਸਰ',
+            'ਅੰਸਰਾਂ': 'ਅਨਸਰਾਂ',
+            'ਵਾਪਸ': 'ਵਾਪਿਸ',
+            'ਰਿਪੋਰਤ': 'ਰਿਪੋਰਟ',
+            'ਉਪਮੁੱਖ': 'ਉਪ ਮੁੱਖ',
+            // two-letter short forms (longer ones get their dots automatically, see below)
+            'ਆਈਜੀ': 'ਆਈ.ਜੀ',
+            'ਡੀਸੀ': 'ਡੀ.ਸੀ',
+            'ਡੀਜੀ': 'ਡੀ.ਜੀ'
+        };
+        // Several words heard together (only replaced when all of them match)
+        const VOICE_PHRASE_FIXES = [
+            ['ਵਿਸ਼ ਨਗਰ', 'ਵਿਸ਼ਨਗਰ'],
+            ['ਘਟਨਾ ਕਰਮ', 'ਘਟਨਾਕ੍ਰਮ'],
+            ['ਕਾਰਨ ਸਿੰਘ ਵਾਲਾ', 'ਕਾਹਨ ਸਿੰਘ ਵਾਲਾ']
+        ];
+        // English letters as the speech service writes them in Gurmukhi. Short forms come
+        // joined (ਐਫਆਈਆਰ, ਜੇਸੀਬੀ, ਐਮਐਲਏ); they are written with dots (ਐਫ.ਆਈ.ਆਰ).
+        const LETTER_NAMES = ['ਏ', 'ਬੀ', 'ਸੀ', 'ਡੀ', 'ਈ', 'ਐਫ', 'ਐੱਫ', 'ਐਫ਼', 'ਐੱਫ਼', 'ਜੀ', 'ਐਚ', 'ਐੱਚ',
+            'ਆਈ', 'ਜੇ', 'ਕੇ', 'ਐਲ', 'ਐੱਲ', 'ਐਮ', 'ਐੱਮ', 'ਐਨ', 'ਐੱਨ', 'ਓ', 'ਪੀ', 'ਕਿਊ', 'ਕਯੂ', 'ਆਰ',
+            'ਐਸ', 'ਐੱਸ', 'ਟੀ', 'ਯੂ', 'ਵੀ', 'ਡਬਲਯੂ', 'ਡਬਲਿਊ', 'ਐਕਸ', 'ਐੱਕਸ', 'ਵਾਈ',
+            'ਜ਼ੈੱਡ', 'ਜੈੱਡ', 'ਜ਼ੈਡ', 'ਜੈਡ']
+            .map(composeNukta).sort((a, b) => b.length - a.length);
+        const voiceWordFixes = new Map(Object.entries(VOICE_WORD_FIXES)
+            .map(([heard, written]) => [composeNukta(heard), composeNukta(written)]));
+        const voicePhraseFixes = VOICE_PHRASE_FIXES
+            .map(([heard, written]) => [composeNukta(heard), composeNukta(written)]);
+
+        // ਐਫਆਈਆਰ → ['ਐਫ', 'ਆਈ', 'ਆਰ']; null if the word is not made only of letter names
+        function splitLetterNames(word) {
+            const memo = new Map();
+            const from = (i) => {
+                if (i === word.length) return [];
+                if (memo.has(i)) return memo.get(i);
+                let found = null;
+                for (const name of LETTER_NAMES) {
+                    if (!word.startsWith(name, i)) continue;
+                    const rest = from(i + name.length);
+                    if (rest) { found = [name, ...rest]; break; }
+                }
+                memo.set(i, found);
+                return found;
+            };
+            return from(0);
+        }
+
+        function fixSpokenWord(word) {
+            if (voiceWordFixes.has(word)) return voiceWordFixes.get(word);
+            // Short forms: 3+ letters, or 2 with an ਐ- letter (ਐਸਪੀ). Two plain ones are
+            // often real words (ਬੀਬੀ, ਸੀਟੀ, ਟੀਕੇ, ਪੀਓ), so those are left alone.
+            const letters = splitLetterNames(word);
+            if (letters && (letters.length >= 3
+                || (letters.length === 2 && letters.some(l => l.startsWith('ਐ'))))) {
+                return letters.join('.');
+            }
+            // ਪ੍ਰਗਟਾਉਂਦੇਆਂ → ਪ੍ਰਗਟਾਉਂਦਿਆਂ (ਕਰਦਿਆਂ, ਬੱਚਿਆਂ …)
+            return word.replace(/ੇ(ਆ|ਅਾ)ਂ$/, 'ਿ$1ਂ');
+        }
+
+        // Spoken dates arrive as "12 12 26"; written 12.12.26 (Gurmukhi digits too)
+        const SPOKEN_DATE_RE = /(^| )([0-9੦-੯]{1,2}) ([0-9੦-੯]{1,2}) ([0-9੦-੯]{4}|[0-9੦-੯]{2})(?= |$)/g;
+        function digitsValue(s) {
+            return Number(s.replace(/[੦-੯]/g, (d) => String(d.charCodeAt(0) - 0x0A66)));
+        }
+
+        // Unicode text from the speech service → how it should be written
+        function cleanDictation(text) {
+            let s = composeNukta(text || '').replace(/\s+/g, ' ').trim();
+            if (!s) return '';
+            s = ' ' + s + ' ';
+            for (const [heard, written] of voicePhraseFixes) s = s.split(' ' + heard + ' ').join(' ' + written + ' ');
+            s = s.trim().split(' ').map(fixSpokenWord).join(' ');
+            s = s.replace(/ਸ੍ਰ\. +/g, 'ਸ੍ਰ.');           // ਸ੍ਰ. ਰਜਿੰਦਰ → ਸ੍ਰ.ਰਜਿੰਦਰ
+            s = s.replace(SPOKEN_DATE_RE, (m, lead, d, mo, y) => {
+                const day = digitsValue(d), month = digitsValue(mo);
+                return day >= 1 && day <= 31 && month >= 1 && month <= 12 ? lead + d + '.' + mo + '.' + y : m;
+            });
+            return s;
+        }
+
+        // Unicode → the format the source box is in (AnmolLipi/GurbaniAkhar codes or Unicode)
+        function toSourceFormat(unicodeText) {
+            return selectedConversion === 'gurbaniakhar_to_unicode' ? window.toAscii(unicodeText) : unicodeText;
+        }
+
+        function getSpeechRecognition() {
+            return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        }
+
+        function showMicStatus(text, isError) {
+            const el = document.getElementById('micStatus');
+            clearTimeout(micStatusTimer);
+            el.textContent = text;
+            el.classList.toggle('error', !!isError);
+            el.hidden = false;
+            if (isError) micStatusTimer = setTimeout(() => { if (!micWanted) el.hidden = true; }, 15000);
+        }
+        function hideMicStatus() {
+            clearTimeout(micStatusTimer);
+            document.getElementById('micStatus').hidden = true;
+        }
+
+        function setMicUi(listening) {
+            const btn = document.getElementById('micButton');
+            btn.classList.toggle('listening', listening);
+            btn.textContent = listening ? '⏹ Stop' : '🎤 Mic';
+            btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
+        }
+
+        // Replace start…end of the source box, keeping the user's cursor/selection and the place
+        // for the next spoken words where they belong.
+        function replaceInSource(start, end, text) {
+            const src = document.getElementById('sourceText');
+            const old = src.value;
+            const newEnd = start + text.length;
+            const move = (p) => p < start ? p : p > end ? p + newEnd - end : newEnd;
+            if (dictationPos != null) dictationPos = move(dictationPos);
+            if (old.slice(start, end) === text) return;
+
+            const focused = document.activeElement === src;
+            const selStart = move(src.selectionStart), selEnd = move(src.selectionEnd);
+            const scrollTop = src.scrollTop;
+            const atBottom = scrollTop + src.clientHeight >= src.scrollHeight - 40;
+            src.value = old.slice(0, start) + text + old.slice(end);
+            if (focused) src.setSelectionRange(selStart, selEnd);
+            // keep the newest words in view, unless the user has scrolled up to read
+            src.scrollTop = atBottom && !old.slice(end).trim() ? src.scrollHeight : scrollTop;
+
+            insertingDictation = true;
+            src.dispatchEvent(new Event('input', { bubbles: true }));  // convert + counts + history
+            insertingDictation = false;
+        }
+
+        // A dandi may follow if the speaker now pauses (not after "ਸ੍ਰ." or a ।)
+        function setDandiSpot(words, pos) {
+            dandiSpot = /[\u0A01-\u0A75\w]$/.test(words)
+                ? { value: document.getElementById('sourceText').value, pos, mode: selectedConversion } : null;
+        }
+
+        // Type what was heard into the source box, in the box's current format. finals: phrases
+        // that won't change any more; speaking: the phrase still being spoken, which replaces its
+        // own earlier version. Returns true if a finished phrase was typed.
+        function typeHeard(finals, speaking) {
+            const src = document.getElementById('sourceText');
+            const len = src.value.length;
+            if (!live) dictationPos = Math.min(dictationPos == null ? len : dictationPos, len);
+            const start = live ? live.start : dictationPos;
+            const end = live ? live.end : start;
+            const before = src.value.slice(0, start);
+            const after = src.value.slice(end);
+            const noSpaceAfter = toSourceFormat('ਸ੍ਰ.');   // also when the name comes in the next phrase
+            let text = '';
+            const add = (heard) => {
+                const clean = cleanDictation(heard);
+                if (!clean) return '';
+                const soFar = before + text;
+                const glue = soFar && !/\s$/.test(soFar) && !soFar.endsWith(noSpaceAfter) ? ' ' : '';
+                text += glue + toSourceFormat(clean);   // Unicode → AnmolLipi / GurbaniAkhar codes
+                return clean;
+            };
+            let lastFinal = '';
+            finals.forEach((heard) => { lastFinal = add(heard) || lastFinal; });
+            const finalEnd = start + text.length;
+            const words = add(speaking);
+            if (text && after && !/^\s/.test(after)) text += ' ';
+
+            replaceInSource(start, end, text);
+            live = words ? { start: finalEnd, end: start + text.length, words } : null;
+            if (lastFinal && !words) setDandiSpot(lastFinal, start + text.length);
+            return !!lastFinal;
+        }
+
+        // Listening ended before the last words were confirmed: keep them as they were heard.
+        function keepLiveWords() {
+            if (!live) return false;
+            setDandiSpot(live.words, live.end);
+            live = null;
+            return true;
+        }
+
+        // The box was cleared, reloaded or edited inside the spoken words: leave it as the user
+        // has it, forget this phrase, and (if the mic is on) listen afresh.
+        function restartPhrase() {
+            live = null;
+            dandiSpot = null;
+            cancelPauseDandi();
+            const rec = dictationRec;
+            dictationRec = null;
+            if (rec) { try { rec.abort(); } catch (e) { /* already stopped */ } }   // onend restarts it
+        }
+
+        // Android can repeat the phrase so far in each new result ("ਮੈਂ", "ਮੈਂ ਘਰ" …)
+        function joinHeard(soFar, next) {
+            const a = soFar.trim(), b = next.trim();
+            if (!a || b.startsWith(a)) return b;
+            return b ? a + ' ' + b : a;
+        }
+
+        function cancelPauseDandi() {
+            clearTimeout(dandiTimer);
+            dandiTimer = null;
+        }
+        function schedulePauseDandi() {
+            cancelPauseDandi();
+            const wait = Math.max(PAUSE_DANDI_MIN_WAIT_MS, lastSpeechAt + PAUSE_DANDI_MS - Date.now());
+            dandiTimer = setTimeout(addPauseDandi, wait);
+        }
+        // The speaker paused after the last words: end the sentence with ।, right after the
+        // last word. Skipped if the box was edited, the cursor moved or the mode changed since.
+        function addPauseDandi() {
+            dandiTimer = null;
+            const spot = dandiSpot;
+            dandiSpot = null;
+            const src = document.getElementById('sourceText');
+            if (!micWanted || live || !spot || src.value !== spot.value || dictationPos !== spot.pos
+                || selectedConversion !== spot.mode) return;
+            if (selectedConversion === 'gurbaniakhar_to_unicode' && !libReady()) return;
+            let end = spot.pos;
+            while (end > 0 && src.value[end - 1] === ' ') end--;
+            replaceInSource(end, end, toSourceFormat('।'));     // "[" in AnmolLipi
+        }
+
+        function startMic(fromBox) {
+            const SR = getSpeechRecognition();
+            if (!SR) {
+                // e.g. Firefox: no speech recognition built in at all
+                const name = isFirefox() ? 'Firefox' : 'This browser';
+                showMicStatus('🎤 ' + name + ' has no built-in voice typing, so use Chrome or Edge for this button. '
+                    + KEYBOARD_MIC_TIP, true);
+                return;
+            }
+            const src = document.getElementById('sourceText');
+            // Insert at the cursor if the user was in the box, otherwise add to the end
+            keepLiveWords();    // of a mic stopped a moment ago
+            dictationPos = fromBox ? src.selectionEnd : src.value.length;
+            if (dictationPos === src.value.length) src.scrollTop = src.scrollHeight;
+            micLangIndex = 0;   // each attempt tries both Punjabi language codes again
+            micWanted = true;
+            micStarts = [];
+            setMicUi(true);
+            beginRecognition();
+        }
+
+        function beginRecognition() {
+            const SR = getSpeechRecognition();
+            const now = Date.now();
+            micStarts = micStarts.filter(t => now - t < 10000);
+            if (micStarts.length >= 6) {        // restarting too fast: something is wrong
+                stopMic();
+                showMicStatus('⚠️ Voice typing keeps stopping. Please try again.', true);
+                return;
+            }
+            micStarts.push(now);
+
+            const rec = new SR();
+            micRecognizer = rec;
+            dictationRec = rec;
+            rec.lang = MIC_LANGS[micLangIndex];
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            // Android Chrome repeats earlier words in continuous mode, so there we listen one
+            // phrase at a time and restart automatically.
+            rec.continuous = !IS_ANDROID;
+
+            rec.onstart = hideMicStatus;        // the red Stop button shows that it is listening
+            const typedFinals = new Set();      // some browsers send a finished phrase again
+            rec.onresult = (e) => {
+                if (dictationRec !== rec) return;
+                if (selectedConversion === 'gurbaniakhar_to_unicode' && !libReady()) return;
+                const finals = [];
+                let speaking = '';
+                let stillSpeaking = false;
+                for (let i = 0; i < e.results.length; i++) {
+                    const r = e.results[i];
+                    const heard = r[0].transcript;
+                    if (!r.isFinal && heard.trim()) stillSpeaking = true;
+                    // Android: one phrase per listen, finished when listening ends (onend)
+                    if (IS_ANDROID) speaking = joinHeard(speaking, heard);
+                    else if (!r.isFinal) speaking += heard;
+                    else if (!typedFinals.has(i)) { typedFinals.add(i); finals.push(heard); }
+                }
+                if (IS_ANDROID && !speaking) return;    // an empty last result: keep what was heard
+                if (stillSpeaking) {
+                    lastSpeechAt = Date.now();          // no pause yet
+                    cancelPauseDandi();
+                }
+                const finished = typeHeard(finals, speaking);
+                if (finished && !live && micWanted) schedulePauseDandi();   // adds । unless speech goes on in time
+            };
+            rec.onerror = (e) => {
+                if (e.error === 'no-speech' || e.error === 'aborted') return;  // just keep going
+                // A speech service may reject one Punjabi language code but accept the other
+                if ((e.error === 'language-not-supported' || e.error === 'service-not-allowed')
+                    && micLangIndex < MIC_LANGS.length - 1) {
+                    micLangIndex++;             // onend will restart with the next code
+                    return;
+                }
+                stopMic();
+                explainMicError(e.error);
+            };
+            rec.onend = () => {
+                if (dictationRec === rec) {
+                    if (keepLiveWords() && micWanted) schedulePauseDandi();
+                    dictationRec = null;
+                }
+                if (micRecognizer !== rec) return;
+                if (micWanted) {
+                    try { beginRecognition(); } catch (err) { stopMic(); }
+                } else {
+                    setMicUi(false);
+                }
+            };
+            try {
+                rec.start();
+            } catch (err) {
+                stopMic();
+                showMicStatus('⚠️ Could not start the microphone.', true);
+            }
+        }
+
+        function stopMic() {
+            micWanted = false;
+            cancelPauseDandi();
+            dandiSpot = null;
+            const rec = micRecognizer;
+            micRecognizer = null;
+            setMicUi(false);
+            hideMicStatus();
+            if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } }
+        }
+
+        // Punjabi Unicode typed, pasted or dictated (phone keyboard mic, OS dictation) into the
+        // source box while it expects AnmolLipi/GurbaniAkhar is converted to that font's codes,
+        // so voice typing from ANY keyboard works in every browser, Firefox included.
+        const GURMUKHI_CHAR_RE = /[਀-੿।॥☬]/;
+        const GURMUKHI_RUN_RE = /[਀-੿।॥☬]+/g;
+        function convertUnicodeInAsciiBox() {
+            if (selectedConversion !== 'gurbaniakhar_to_unicode' || !libReady()) return false;
+            const src = document.getElementById('sourceText');
+            if (!GURMUKHI_CHAR_RE.test(src.value)) return false;
+            const toFont = (s) => s.replace(GURMUKHI_RUN_RE, (run) => window.toAscii(composeNukta(run)));
+            const caret = src.selectionEnd;
+            const before = toFont(src.value.slice(0, caret));
+            src.value = before + toFont(src.value.slice(caret));
+            if (document.activeElement === src) src.setSelectionRange(before.length, before.length);
+            return true;
+        }
+
+        async function micPermissionState() {
+            try {
+                const p = await navigator.permissions.query({ name: 'microphone' });
+                return p.state;                 // 'granted' | 'denied' | 'prompt'
+            } catch (e) { return 'unknown'; }   // browser can't tell us
+        }
+
+        // Explain a speech error accurately. "not-allowed" does NOT always mean the mic is
+        // blocked: Edge also reports it when its (Windows) speech service refuses to run.
+        async function explainMicError(code) {
+            const tag = ' (' + code + ')';
+            if (code === 'not-allowed' || code === 'service-not-allowed') {
+                const perm = await micPermissionState();
+                if (perm === 'denied') {
+                    showMicStatus('⚠️ Microphone is blocked for this site. Click the lock/mic icon in the address bar, '
+                        + 'allow the microphone, reload, and try again.' + tag, true);
+                } else if (isEdge()) {
+                    showMicStatus('⚠️ The microphone is allowed, but Edge’s speech service refused to start' + tag + '. '
+                        + 'In Windows Settings → Privacy & security → Speech, turn on “Online speech recognition”, then '
+                        + 'try again. If it still fails, Edge cannot recognise Punjabi — use Chrome. ' + KEYBOARD_MIC_TIP, true);
+                } else {
+                    showMicStatus('⚠️ The microphone is allowed, but this browser’s speech service refused to start' + tag
+                        + '. Use Chrome. ' + KEYBOARD_MIC_TIP, true);
+                }
+                return;
+            }
+            const messages = {
+                'audio-capture': '⚠️ No microphone found. Check that a mic is connected and not used by another app.',
+                'network': '⚠️ Voice typing needs an internet connection (the speech is recognised online).',
+                'language-not-supported': '⚠️ This browser cannot recognise Punjabi speech. Use Chrome. ' + KEYBOARD_MIC_TIP
+            };
+            showMicStatus((messages[code] || '⚠️ Voice typing stopped.') + tag, true);
+        }
+
+        function initMic() {
+            const btn = document.getElementById('micButton');
+            if (!window.isSecureContext) { btn.hidden = true; return; }
+            // Always shown: where the browser has no speech recognition (Firefox), pressing it
+            // explains the alternatives instead of the button silently missing.
+            btn.hidden = false;
+            let fromBox = false;
+            // pointerdown fires before the box loses focus, so we know if the cursor was in it
+            btn.addEventListener('pointerdown', () => {
+                fromBox = document.activeElement === document.getElementById('sourceText');
+            });
+            btn.addEventListener('click', (e) => {
+                if (micWanted) stopMic();
+                else startMic(fromBox);
+                fromBox = false;
+                // With a mouse, put the cursor in the box so it moves along with the words. (Not
+                // on touch screens, where the keyboard would open, or when pressed by keyboard.)
+                if (micWanted && e.detail > 0 && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    const src = document.getElementById('sourceText');
+                    src.focus({ preventScroll: true });
+                    src.setSelectionRange(dictationPos, dictationPos);
+                }
+            });
+        }
+
+        // ---------- History: last 50 conversions, saved in this browser ----------
+        // Stored in localStorage (not cookies): cookies max out at ~4 KB each, Gurmukhi
+        // text takes ~9 bytes per letter inside a cookie, and every cookie is uploaded to
+        // the server on every request. localStorage holds MBs and never leaves the browser.
+        const HISTORY_KEY = 'gurbaniConverter.history.v1';
+        const HISTORY_MAX = 50;
+        const HISTORY_TEXT_MAX = 50000;   // chars kept per entry (if the browser's ~5 MB
+                                          // storage ever fills up, the oldest entries are dropped)
+        const PREVIEW_LINES = 3;          // lines of text shown per entry in the list
+        const HISTORY_SHOW_FIRST = 10;    // entries shown before "Show all" is pressed
+        let historyExpanded = false;
+        const HISTORY_SAVE_DELAY = 1200;  // ms after typing stops
+        let historyStorageOk = true;
+        let historyMemory = [];           // fallback if storage is blocked (private mode etc.)
+        let currentEntryId = null;        // entry the text box is currently tied to
+        let lastSaved = null;             // { text, mode } last written for currentEntryId
+        let historySaveTimer = null;
+
+        function checkHistoryStorage() {
+            try {
+                const k = '__converter_test__';
+                localStorage.setItem(k, k);
+                localStorage.removeItem(k);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        function readHistory() {
+            if (!historyStorageOk) return historyMemory.slice();
+            let list = [];
+            try {
+                const raw = localStorage.getItem(HISTORY_KEY);
+                list = raw ? JSON.parse(raw) : [];
+            } catch (e) { list = []; }
+            if (!Array.isArray(list)) list = [];
+            return list.filter(e => e && typeof e.id === 'string' && typeof e.text === 'string'
+                && MODE_LABELS[e.mode] && typeof e.ts === 'number').slice(0, HISTORY_MAX);
+        }
+
+        function writeHistory(list) {
+            let trimmed = list.slice(0, HISTORY_MAX);
+            historyMemory = trimmed;
+            if (!historyStorageOk) return;
+            // If storage is full, drop the oldest entries until it fits
+            while (true) {
+                try {
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+                    historyMemory = trimmed;
+                    return;
+                } catch (e) {
+                    if (trimmed.length <= 1) return;
+                    trimmed = trimmed.slice(0, -1);
+                }
+            }
+        }
+
+        function newEntryId() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        }
+
+        function scheduleHistorySave() {
+            clearTimeout(historySaveTimer);
+            historySaveTimer = setTimeout(saveCurrentToHistory, HISTORY_SAVE_DELAY);
+        }
+
+        // ---------- Removed text keeps its own entry ----------
+        // Deleting or replacing REMOVED_MIN_WORDS words or more, or emptying the box, leaves the
+        // text as it was before in the list, and what is typed next starts a new entry.
+        // Smaller corrections just update the current entry.
+        const REMOVED_MIN_WORDS = 2;
+        let boxText = '';            // the source box after its last change
+        let beforeRemoval = null;    // { text, mode, font } before the deletions going on now
+
+        // The part that differs: old head…oldEnd became now head…newEnd
+        function changedSpan(old, now) {
+            const max = Math.min(old.length, now.length);
+            let head = 0;
+            while (head < max && old[head] === now[head]) head++;
+            let tail = 0;
+            while (tail < max - head && old[old.length - 1 - tail] === now[now.length - 1 - tail]) tail++;
+            return { head, oldEnd: old.length - tail, newEnd: now.length - tail };
+        }
+
+        function removedEnough(text, left) {
+            if (!left.trim()) return text.trim().length >= 3;   // emptied (a stray letter doesn't count)
+            const span = changedSpan(text, left);
+            return countText(text.slice(span.head, span.oldEnd)).words >= REMOVED_MIN_WORDS;
+        }
+
+        // The deletions are over; left = what remained of the text
+        function endRemoval(left) {
+            const was = beforeRemoval;
+            beforeRemoval = null;
+            if (!was || !removedEnough(was.text, left)) return;
+            // Not if the user has just deleted this very text from the list
+            const deletedByUser = !currentEntryId && lastSaved && lastSaved.text === was.text;
+            if (!deletedByUser) storeEntry(currentEntryId || newEntryId(), was.text, was.mode, was.font);
+            currentEntryId = null;
+            lastSaved = null;
+            renderHistory();
+        }
+
+        // Called after every change the user (not the mic) makes in the source box
+        function trackEdit() {
+            const now = document.getElementById('sourceText').value;
+            const old = boxText;
+            if (now === old) return;
+            boxText = now;
+            const span = changedSpan(old, now);
+            if (live) {
+                if (span.oldEnd <= live.start) {        // edited before the spoken words: they moved
+                    live.start += now.length - old.length;
+                    live.end += now.length - old.length;
+                } else if (span.head < live.end) {
+                    restartPhrase();
+                }
+            }
+            const removed = span.oldEnd > span.head;
+            const added = span.newEnd > span.head;
+            if (removed && !beforeRemoval) beforeRemoval = { text: old, mode: selectedConversion, font: selectedFont };
+            if (!added || !beforeRemoval) return;
+            if (now === beforeRemoval.text) beforeRemoval = null;   // undone
+            else endRemoval(now.slice(0, span.head) + now.slice(span.newEnd));
+        }
+
+        // The box got a different text altogether (Reset, an entry loaded from the list)
+        function boxReplaced(text) {
+            boxText = text;
+            beforeRemoval = null;
+            restartPhrase();
+        }
+
+        // Write one entry at the top of the list
+        function storeEntry(id, raw, mode, font) {
+            const text = raw.length > HISTORY_TEXT_MAX ? raw.slice(0, HISTORY_TEXT_MAX) : raw;
+            // Drop this entry's old copy and any older duplicate of the same text+mode+font
+            const list = readHistory().filter(e => e.id !== id
+                && !(e.text === text && e.mode === mode && (e.font || LEGACY_FONT) === font));
+            list.unshift({ id, mode, font, text, ts: Date.now() });
+            writeHistory(list);
+        }
+
+        // Save what's in the source box. Edits to the same text update one entry (moved to
+        // the top) instead of creating a new entry per keystroke.
+        function saveCurrentToHistory() {
+            clearTimeout(historySaveTimer);
+            const raw = document.getElementById('sourceText').value;
+            if (beforeRemoval && removedEnough(beforeRemoval.text, raw)) endRemoval(raw);
+            if (!raw.trim()) return;
+            const text = raw.length > HISTORY_TEXT_MAX ? raw.slice(0, HISTORY_TEXT_MAX) : raw;
+            const mode = selectedConversion;
+            const font = selectedFont;
+            if (lastSaved && lastSaved.text === text && lastSaved.mode === mode && lastSaved.font === font) return;
+
+            const id = currentEntryId || newEntryId();
+            storeEntry(id, text, mode, font);
+            currentEntryId = id;
+            lastSaved = { text, mode, font };
+            renderHistory();
+        }
+
+        // Called by Reset: keep what was there, then start a fresh entry
+        function startFreshEntry() {
+            saveCurrentToHistory();
+            currentEntryId = null;
+            lastSaved = null;
+            clearAllFields();
+            renderHistory();
+        }
+
+        function loadHistoryEntry(id) {
+            saveCurrentToHistory(); // don't lose whatever is in the box right now
+            const entry = readHistory().find(e => e.id === id);
+            if (!entry) { renderHistory(); return; }
+
+            const src = document.getElementById('sourceText');
+            const font = ASCII_FONTS[entry.font] ? entry.font : LEGACY_FONT;
+            src.value = entry.text;
+            boxReplaced(entry.text);
+            dictationPos = null;             // voice typing continues at the end of this text
+            currentEntryId = entry.id;
+            lastSaved = { text: entry.text, mode: entry.mode, font };
+            document.getElementById('copiedMessage').style.display = 'none';
+            selectedConversion = entry.mode; // so setFont() relabels for the right mode
+            setFont(font);                   // restore the font this entry was made with
+            selectConversion(entry.mode);    // sets fonts/labels/chart and converts
+            refreshCounts(src);
+            convertText();
+            renderHistory();
+            src.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            src.focus({ preventScroll: true });
+        }
+
+        function deleteHistoryEntry(id) {
+            if (id === currentEntryId) {
+                // Don't re-save the deleted text unless the user edits it again
+                currentEntryId = null;
+                lastSaved = { text: document.getElementById('sourceText').value, mode: selectedConversion, font: selectedFont };
+            }
+            writeHistory(readHistory().filter(e => e.id !== id));
+            renderHistory();
+        }
+
+        function clearHistory() {
+            if (!readHistory().length) return;
+            if (!confirm('ਸਾਰਾ ਇਤਿਹਾਸ ਮਿਟਾਉਣਾ ਹੈ? (Delete all saved history?)')) return;
+            clearTimeout(historySaveTimer);
+            beforeRemoval = null;
+            currentEntryId = null;
+            lastSaved = { text: document.getElementById('sourceText').value, mode: selectedConversion, font: selectedFont };
+            writeHistory([]);
+            renderHistory();
+        }
+
+        function formatWhen(ts) {
+            const mins = Math.floor((Date.now() - ts) / 60000);
+            if (mins < 1) return 'just now';
+            if (mins < 60) return mins + (mins === 1 ? ' min ago' : ' mins ago');
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+            const d = new Date(ts);
+            const sameYear = d.getFullYear() === new Date().getFullYear();
+            return d.toLocaleString('en-IN', {
+                day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric',
+                hour: 'numeric', minute: '2-digit'
+            });
+        }
+
+        // Preview = the first few non-empty lines (max PREVIEW_LINES), shown in readable
+        // Gurmukhi Unicode when possible. CSS also clamps it to 3 lines if a line wraps.
+        function historyPreview(entry) {
+            const head = entry.text.slice(0, 1500);
+            const allLines = head.split(/\r?\n/).map(l => l.replace(/[ \t ]+/g, ' ').trim()).filter(Boolean);
+            const hasMore = allLines.length > PREVIEW_LINES || entry.text.length > head.length;
+            let text = allLines.slice(0, PREVIEW_LINES).join('\n');
+            let font = 'AnmolUni, NotoGurmukhi, serif';
+            if (entry.mode === 'gurbaniakhar_to_unicode') {
+                const asciiCss = asciiFont(entry.font || LEGACY_FONT).css;
+                if (libReady()) {
+                    try { text = window.toUnicode(text); } catch (e) { font = asciiCss; }
+                } else {
+                    font = asciiCss;
+                }
+            }
+            if (hasMore) text += ' …';
+            return { text, font };
+        }
+
+        function renderHistory() {
+            const listEl = document.getElementById('historyList');
+            if (!listEl) return;
+            const list = readHistory();
+            const frag = document.createDocumentFragment();
+            const shown = historyExpanded ? list : list.slice(0, HISTORY_SHOW_FIRST);
+
+            shown.forEach((entry) => {
+                const li = document.createElement('li');
+                li.className = 'history-item';
+
+                const loadBtn = document.createElement('button');
+                loadBtn.type = 'button';
+                loadBtn.className = 'history-load' + (entry.id === currentEntryId ? ' current' : '');
+                loadBtn.title = 'ਇਹ ਲਿਖਤ ਮੁੜ ਲੋਡ ਕਰੋ (Load this again)';
+
+                const meta = document.createElement('span');
+                meta.className = 'history-meta';
+                const modeTag = document.createElement('span');
+                modeTag.className = 'history-mode';
+                modeTag.textContent = modeLabel(entry.mode, entry.font || LEGACY_FONT);
+                const when = document.createElement('span');
+                when.textContent = formatWhen(entry.ts);
+                when.title = new Date(entry.ts).toLocaleString();
+                const size = document.createElement('span');
+                const c = countText(entry.text);
+                const plural = (n, word) => formatCount(n) + ' ' + word + (n === 1 ? '' : 's');
+                size.textContent = '· ' + plural(c.chars, 'character') + ' · ' + plural(c.words, 'word') + ' · '
+                    + plural(c.lines, 'line');
+                meta.append(modeTag, when, size);
+
+                const preview = document.createElement('span');
+                preview.className = 'history-preview';
+                const p = historyPreview(entry);
+                preview.textContent = p.text;
+                preview.style.fontFamily = p.font;
+
+                loadBtn.append(meta, preview);
+                loadBtn.addEventListener('click', () => loadHistoryEntry(entry.id));
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'history-del';
+                delBtn.textContent = '✕';
+                delBtn.title = 'ਮਿਟਾਓ (Delete)';
+                delBtn.setAttribute('aria-label', 'Delete this history entry');
+                delBtn.addEventListener('click', () => deleteHistoryEntry(entry.id));
+
+                li.append(loadBtn, delBtn);
+                frag.appendChild(li);
+            });
+
+            listEl.replaceChildren(frag);
+
+            // "Show all" / "Show fewer" when there are more than 10 entries
+            const moreBtn = document.getElementById('historyMoreButton');
+            moreBtn.hidden = list.length <= HISTORY_SHOW_FIRST;
+            moreBtn.textContent = historyExpanded
+                ? '▲ Show fewer'
+                : '▼ Show all ' + list.length + ' (' + (list.length - HISTORY_SHOW_FIRST) + ' more)';
+
+            document.getElementById('historyEmpty').style.display = list.length ? 'none' : 'block';
+            document.getElementById('historyCount').textContent = '(' + list.length + '/' + HISTORY_MAX + ')';
+            document.getElementById('clearHistoryButton').disabled = !list.length;
+        }
+
+        // Init: set default selection, fonts, and event handlers
+        window.addEventListener('DOMContentLoaded', () => {
+            historyStorageOk = checkHistoryStorage();
+            if (!historyStorageOk) {
+                document.getElementById('historyHint').textContent =
+                    'ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਡਾਟਾ ਸੰਭਾਲਣ ਨਹੀਂ ਦਿੰਦਾ (ਸ਼ਾਇਦ ਪ੍ਰਾਈਵੇਟ ਮੋਡ), ਇਸ ਲਈ ਇਤਿਹਾਸ ਸਿਰਫ਼ ਇਸ ਟੈਬ ਬੰਦ ਹੋਣ ਤੱਕ ਰਹੇਗਾ।';
+            }
+
+            // Mark default radio tile as selected
+            document.getElementById('ri_g2u').classList.add('selected');
+
+            // Default: AnmolLipi font, AnmolLipi → Unicode. (Set explicitly so a browser that
+            // restores form fields on reload can't leave the picker/radios out of sync.)
+            setFont(DEFAULT_FONT);
+            selectConversion('gurbaniakhar_to_unicode');
+
+            // Font picker
+            document.getElementById('fontSelect').addEventListener('change', (e) => setFont(e.target.value));
+
+            // Instructions pop-over: close when clicking anywhere else or pressing Esc
+            const helpBox = document.getElementById('helpBox');
+            document.addEventListener('click', (e) => {
+                if (helpBox.open && !helpBox.contains(e.target)) helpBox.open = false;
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && helpBox.open) helpBox.open = false;
+            });
+
+            // Build initial character chart
+            renderCharChart();
+
+            // Mode selection: radio "change" covers mouse, label clicks and arrow keys;
+            // clicking empty space in a tile selects it too. (Inline onclick on the tile
+            // used to fire twice when the label was clicked.)
+            document.querySelectorAll('input[name="conversion_type"]').forEach((radio) => {
+                radio.addEventListener('change', () => { if (radio.checked) selectConversion(radio.value); });
+            });
+            document.querySelectorAll('.radio-item').forEach((item) => {
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('input, label')) return;
+                    const radio = item.querySelector('input[type="radio"]');
+                    if (radio && !radio.checked) {
+                        radio.checked = true;
+                        radio.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+            });
+
+            // Keep the counts under both textareas up to date
+            document.querySelectorAll('textarea').forEach(el => {
+                el.addEventListener('input', () => refreshCounts(el));
+                refreshCounts(el); // initial
+            });
+
+            // Live convert on input, and save to history once typing pauses
+            const sourceBox = document.getElementById('sourceText');
+            const onSourceChanged = () => {
+                convertUnicodeInAsciiBox();   // Punjabi Unicode → chosen font, if box expects it
+                if (insertingDictation) { endRemoval(boxText); boxText = sourceBox.value; }
+                else trackEdit();
+                // If the user types/pastes, spoken words continue from their cursor
+                if (!insertingDictation) dictationPos = document.activeElement === sourceBox ? sourceBox.selectionEnd : null;
+                refreshCounts(sourceBox);
+                convertText();
+                scheduleHistorySave();
+            };
+            sourceBox.addEventListener('input', (e) => {
+                // Don't rewrite text while a keyboard is still composing a word (phone keyboards,
+                // voice typing); it's handled when the composition ends.
+                if (e.isComposing) { trackEdit(); refreshCounts(sourceBox); convertText(); return; }
+                onSourceChanged();
+            });
+            sourceBox.addEventListener('compositionend', onSourceChanged);
+            sourceBox.addEventListener('scroll', followSourceScroll);
+            // Clicking/moving the cursor while the mic is on moves where speech is inserted
+            ['click', 'keyup', 'select'].forEach((ev) => sourceBox.addEventListener(ev, () => {
+                if (micWanted) dictationPos = sourceBox.selectionEnd;
+            }));
+
+            // Voice typing button (only shown where the browser supports it)
+            initMic();
+
+            // Copy button
+            document.getElementById('copyButton').addEventListener('click', async function () {
+                const destinationText = document.getElementById('destinationText');
+                const copiedMessage = document.getElementById('copiedMessage');
+                if (!destinationText.value) return; // nothing to copy
+
+                saveCurrentToHistory();
+                const ok = await copyToClipboard(destinationText.value);
+                copiedMessage.textContent = ok ? '✅ ਕਾਪੀ ਹੋ ਗਿਆ!' : '⚠️ ਕਾਪੀ ਨਹੀਂ ਹੋਇਆ — ਹੱਥੀਂ ਚੁਣ ਕੇ ਕਾਪੀ ਕਰੋ';
+                copiedMessage.style.color = ok ? '' : 'var(--danger)';
+                copiedMessage.style.display = 'inline';
+                setTimeout(() => { copiedMessage.style.display = 'none'; }, 2000);
+            });
+
+            // Copy the source box as-is (plain text, e.g. AnmolLipi codes — not the Unicode result),
+            // or as Unicode when the "ਯੂਨੀਕੋਡ ਕਾਪੀ" tick is on
+            initCopyUnicodeToggle();
+            const copySourceBtn = document.getElementById('copySourceButton');
+            let copySourceTimer = null;
+            const flashCopySource = (label) => {
+                clearTimeout(copySourceTimer);
+                copySourceBtn.textContent = label;
+                copySourceTimer = setTimeout(() => { copySourceBtn.textContent = '📋 Copy'; }, 1500);
+            };
+            copySourceBtn.addEventListener('click', async () => {
+                let text = document.getElementById('sourceText').value;
+                if (!text) { flashCopySource('Empty'); return; }
+                if (copySourceAsUnicode()) {
+                    if (!libReady()) { flashCopySource('⚠️ Failed'); return; }   // converter not loaded
+                    text = window.toUnicode(text);
+                }
+                saveCurrentToHistory();
+                const ok = await copyToClipboard(text);
+                flashCopySource(ok ? '✅ Copied' : '⚠️ Failed');
+            });
+
+            // Reset buttons: keep the current text in history, then clear both boxes
+            const resetBtn = document.getElementById('resetButton');
+            if (resetBtn) resetBtn.addEventListener('click', startFreshEntry);
+            const floatingReset = document.getElementById('floatingResetButton');
+            if (floatingReset) floatingReset.addEventListener('click', startFreshEntry);
+
+            // History controls
+            document.getElementById('clearHistoryButton').addEventListener('click', clearHistory);
+            document.getElementById('historyMoreButton').addEventListener('click', () => {
+                historyExpanded = !historyExpanded;
+                renderHistory();
+            });
+
+            // On load (including F5), clear caches and fields, then show saved history
+            clearCaches();
+            clearAllFields();
+            renderHistory();
+        });
+
+        // Save before the page goes away (tab close, reload, navigation, app switch on mobile)
+        window.addEventListener('pagehide', saveCurrentToHistory);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') saveCurrentToHistory();
+            else renderHistory(); // refresh "x min ago" labels and changes from other tabs
+        });
+
+        // Keep the list in sync when another tab of this page changes history
+        window.addEventListener('storage', (e) => {
+            if (e.key === HISTORY_KEY || e.key === null) renderHistory();
+        });
+
+        // Also handle BFCache restores (back/forward or some reload scenarios)
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                currentEntryId = null;
+                lastSaved = null;
+                clearAllFields();
+                renderHistory();
+            }
+        });
+    </script>
+
+
+<div style="position:fixed;bottom:8px;left:8px;z-index:9999;background:#fff;color:#000;padding:6px 10px;border:1px solid #888">
+<label><input type="checkbox" id="toWord"> Type mic into Word</label>
+<a href="word_mic.bat" download>Download helper</a> <span id="wordState"></span></div>
+<script>
+(function(){
+  const box=document.getElementById('sourceText'), tick=document.getElementById('toWord');
+  let base=box.value, sent='', changed=0, queue=Promise.resolve();
+  function added(now){  // the text that appeared since base
+    let a=0,b=0; const max=Math.min(base.length,now.length);
+    while(a<max&&base[a]===now[a])a++;
+    while(b<max-a&&base[base.length-1-b]===now[now.length-1-b])b++;
+    return now.slice(a,now.length-b);
+  }
+  function send(text,kind){
+    if(/[\u0A00-\u0A7F]/.test(text))text=window.toAscii(text);
+    queue=queue.then(()=>fetch('http://localhost:8765/'+kind,{method:'POST',body:text}))
+      .then(r=>{document.getElementById('wordState').textContent=r.ok?'Typing into Word':'Open a Word document';})
+      .catch(()=>{document.getElementById('wordState').textContent='Run word_mic.bat';});
+  }
+  setInterval(()=>{
+    const now=box.value;
+    if(!tick.checked||(!micWanted&&!sent)){base=now;sent='';return;}
+    const text=added(now);
+    if(text&&text!==sent){send(text,'live');sent=text;changed=Date.now();}
+    else if(sent&&Date.now()-changed>(micWanted?3000:500)){send(sent,'final');base=now;sent='';}
+  },100);
+})();
+</script>
+<div id="vol" hidden style="position:fixed;bottom:60px;left:8px;z-index:9999;background:#fff;color:#000;padding:6px 10px;border:1px solid #888">
+🎤 <meter id="volBar" min="0" max="100" style="width:220px;height:18px;vertical-align:middle"></meter> <span id="volText"></span></div>
+<script>
+(function(){
+  if(/Android/i.test(navigator.userAgent))return;  // a second mic user can disturb speech typing there
+  let stream=null,audio=null,analyser=null,data=null,busy=false,failed=false,quietSince=0;
+  const $=id=>document.getElementById(id);
+  async function start(){
+    busy=true;
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      audio=new AudioContext(); analyser=audio.createAnalyser(); analyser.fftSize=1024;
+      audio.createMediaStreamSource(stream).connect(analyser);
+      data=new Float32Array(analyser.fftSize); quietSince=Date.now(); $('vol').hidden=false;
+    }catch(e){failed=true;}
+    busy=false;
+  }
+  function stop(){
+    stream.getTracks().forEach(t=>t.stop()); audio.close(); stream=null; $('vol').hidden=true;
+  }
+  setInterval(()=>{
+    if(!micWanted){failed=false; if(stream)stop(); return;}
+    if(!stream){if(!busy&&!failed)start(); return;}
+    analyser.getFloatTimeDomainData(data);
+    let sum=0; for(const v of data)sum+=v*v;
+    const level=Math.min(100,Math.round(Math.sqrt(sum/data.length)*500));
+    $('volBar').value=level;
+    if(level>5)quietSince=Date.now();
+    $('volText').textContent=level>5?'Getting your voice':Date.now()-quietSince>3000?'No sound, check mic':'';
+  },100);
+})();
+</script>
+</body></html>
