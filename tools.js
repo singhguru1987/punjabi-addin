@@ -1,0 +1,152 @@
+(function(){
+  const box=document.getElementById('sourceText'); if(!box)return;
+  const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  let mine=load('myWords',[]), fixes=load('myFixes',{}), words=[];
+  fetch('words.txt').then(r=>r.ok?r.text():'').then(t=>{words=t.split('\n').filter(Boolean);}).catch(()=>{});
+
+  const css=document.createElement('style');
+  css.textContent=`#sugMenu{position:fixed;z-index:10000;background:#fff;color:#14233b;border:1px solid #c5d2ea;border-radius:8px;box-shadow:0 6px 24px #0003;min-width:220px;padding:6px 0}
+#sugMenu button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:8px 16px;font-size:16px;cursor:pointer}
+#sugMenu button:hover{background:#e8f0ff}#sugMenu p{margin:4px 16px;font-size:12px;color:#667}
+.fold{float:right;border:1px solid currentColor;background:none;color:inherit;border-radius:6px;cursor:pointer;padding:2px 10px;margin-left:8px}
+.card{border-radius:14px;box-shadow:0 2px 10px #14336b14}.card.folded>:not(.card-header){display:none!important}`;
+  document.head.appendChild(css);
+
+  // show or hide each box; the choice is remembered
+  const folded=load('folded',{});
+  document.querySelectorAll('.card').forEach((card,n)=>{
+    const head=card.querySelector('.card-header'); if(!head)return;
+    const b=document.createElement('button'); b.type='button'; b.className='fold';
+    const set=h=>{card.classList.toggle('folded',h);b.textContent=h?'▸ Show':'▾ Hide';};
+    set(!!folded[n]);
+    b.onclick=e=>{e.stopPropagation();folded[n]=!card.classList.contains('folded');set(folded[n]);save('folded',folded);};
+    head.appendChild(b);
+  });
+
+  // words that differ only in vowel signs or similar letters count as closer
+  const skeleton=w=>w.normalize('NFD').replace(/[\u0a3c\u0a3e-\u0a4d\u0a70\u0a71\u0a02]/g,'');
+  function distance(a,b){
+    let row=[...Array(b.length+1).keys()];
+    for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;
+      for(let j=1;j<=b.length;j++){const t=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t;}}
+    return row[b.length];
+  }
+  function suggest(w){
+    const k=skeleton(w);
+    return [...new Set(mine.concat(words))].filter(c=>c!==w&&Math.abs(c.length-w.length)<=2)
+      .map(c=>[c,distance(w,c)+2*distance(k,skeleton(c))]).filter(x=>x[1]<=3)
+      .sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0]);
+  }
+
+  let menu=null;
+  const close=()=>{if(menu){menu.remove();menu=null;}};
+  document.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  function put(start,end,text){
+    box.setRangeText(text,start,end,'end');
+    box.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  box.addEventListener('contextmenu',e=>{
+    close();
+    const v=box.value, gap=/[\s।॥,.!?]/;
+    const legacy=!/[\u0a00-\u0a7f]/.test(v);
+    let a=box.selectionStart,b=box.selectionEnd;
+    if(legacy)while(a>0&&!/\s/.test(v[a-1]))a--; else while(a>0&&!gap.test(v[a-1]))a--;
+    if(legacy)while(b<v.length&&!/\s/.test(v[b]))b++; else while(b<v.length&&!gap.test(v[b]))b++;
+    const raw=v.slice(a,b).trim(); if(!raw)return;   // normal browser menu
+    e.preventDefault();
+    const word=legacy?window.toUnicode(raw):raw, back=t=>legacy?window.toAscii(t):t;
+    menu=document.createElement('div'); menu.id='sugMenu';
+    const item=(label,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=label;x.onclick=fn;menu.appendChild(x);};
+    const note=t=>{const p=document.createElement('p');p.textContent=t;menu.appendChild(p);};
+    note('Suggestions for '+word);
+    const list=suggest(word); if(fixes[word])list.unshift(fixes[word]);
+    list.forEach(s=>item(s,()=>put(a,b,back(s))));
+    if(!list.length)note('No suggestion found');
+    item('✏ Type the correct word…',()=>{
+      const c=(prompt('Correct spelling (Unicode):',word)||'').trim(); if(!c||c===word)return;
+      fixes[word]=c; save('myFixes',fixes); if(!mine.includes(c)){mine.push(c);save('myWords',mine);} put(a,b,back(c));
+    });
+    item('➕ Add to my dictionary',()=>{if(!mine.includes(word)){mine.push(word);save('myWords',mine);}});
+    item('✔ Apply my corrections to all text',()=>{
+      const out=box.value.split(/(\s+|[।॥,.!?])/).map(t=>{const u=legacy?window.toUnicode(t):t;return fixes[u]?back(fixes[u]):t;}).join('');
+      put(0,box.value.length,out);
+    });
+    document.body.appendChild(menu);
+    menu.style.left=Math.min(e.clientX,innerWidth-menu.offsetWidth-8)+'px';
+    menu.style.top=Math.max(8,Math.min(e.clientY,innerHeight-menu.offsetHeight-8))+'px';
+  });
+})();
+
+// voice commands: the spoken words become line breaks or punctuation; users can change the words
+(function(){
+  if(typeof window.cleanDictation!=='function')return;
+  const list=[ // words to say (separate with |), what gets typed, its name
+    ['ਐਂਟਰ|ਇੰਟਰ|ਨਵੀਂ ਲਾਈਨ|ਨਿਊ ਲਾਈਨ','\n','New line'],
+    ['ਨਵਾਂ ਪੈਰਾ|ਪੈਰਾਗ੍ਰਾਫ|ਪੈਰਾਗਰਾਫ','\n\n','New paragraph'],
+    ['ਡੰਡੀ|ਫੁੱਲ ਸਟਾਪ','।','।'],
+    ['ਦੋ ਡੰਡੀ|ਦੋ ਡੰਡੀਆਂ','॥','॥'],
+    ['ਕੌਮਾ|ਕਾਮਾ',',',','],
+    ['ਪ੍ਰਸ਼ਨ ਚਿੰਨ੍ਹ|ਸਵਾਲੀਆ ਨਿਸ਼ਾਨ','?','?'],
+    ['ਵਿਸਮਿਕ ਚਿੰਨ੍ਹ','!','!'],
+    ['ਟੈਬ ਬਟਨ','\t','Tab space']
+  ];
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem('myCommands'))||{};}catch(e){}
+  const words=i=>saved[i]!==undefined?saved[i]:list[i][0];
+  const keep=()=>{try{localStorage.setItem('myCommands',JSON.stringify(saved));}catch(e){}};
+  const escape=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const original=window.cleanDictation;
+  window.cleanDictation=heard=>{
+    let t=original(heard)||'';
+    const all=[];
+    list.forEach((c,i)=>words(i).split('|').map(w=>w.trim()).filter(Boolean).forEach(w=>all.push([w,c[1]])));
+    all.sort((a,b)=>b[0].length-a[0].length);   // longest first, so ਦੋ ਡੰਡੀ wins over ਡੰਡੀ
+    for(const [w,mark] of all)
+      t=t.replace(new RegExp('(^|\\s)'+escape(w)+'(?=$|\\s)','gi'),(m,before)=>(mark==='॥'?before:'')+mark);
+    return t.replace(/ *([\n\t]) */g,'$1');
+  };
+
+  if(typeof document==='undefined')return;
+  const main=document.getElementById('historyCard'); if(!main)return;
+  const card=document.createElement('div'); card.className='card';
+  card.innerHTML='<div class="card-header"><b>ਬੋਲ ਕੇ ਹੁਕਮ / Voice commands</b></div><div class="card-body"><p>Say the words on the left. You can change them; separate choices with |</p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Say</th><th style="text-align:left">You get</th></tr></table><button type="button" class="btn small">Restore defaults</button></div>';
+  const table=card.querySelector('table');
+  list.forEach((c,i)=>{
+    const row=table.insertRow(), input=document.createElement('input');
+    input.value=words(i); input.style.cssText='width:95%;padding:6px;font-size:15px';
+    input.oninput=()=>{saved[i]=input.value;keep();};
+    row.insertCell().appendChild(input); row.insertCell().textContent=c[2];
+  });
+  card.querySelector('button').onclick=()=>{saved={};keep();table.querySelectorAll('input').forEach((x,i)=>x.value=list[i][0]);};
+  main.parentNode.insertBefore(card,main);
+  const head=card.querySelector('.card-header'), b=document.createElement('button');
+  b.type='button'; b.className='fold'; b.textContent='▾ Hide';
+  b.onclick=()=>{b.textContent=card.classList.toggle('folded')?'▸ Show':'▾ Hide';};
+  head.appendChild(b);
+})();
+
+// page styling
+(function(){
+  const css=document.createElement('style');
+  css.textContent=`
+body{background:#f3f5f9;color:#17233a;font-family:"Segoe UI",Raavi,sans-serif;padding-bottom:110px}
+#pageTitle{color:#14336b;border-bottom:4px solid #e8890c;display:inline-block;padding-bottom:6px}
+.card{background:#fff;border:1px solid #dde3ee;border-radius:12px;box-shadow:0 4px 16px #14336b12;overflow:hidden;margin-bottom:18px}
+.card-header{background:#14336b!important;color:#fff!important;border-bottom:3px solid #e8890c;padding:12px 18px}
+.card-body{padding:18px}
+textarea{border:1px solid #c5cfe0!important;border-radius:8px!important;line-height:1.7;padding:14px!important}
+textarea:focus{outline:3px solid #e8890c55;border-color:#14336b!important}
+button{border-radius:8px;transition:filter .15s}
+button:hover{filter:brightness(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid #e8890c}
+.card table th{border-bottom:2px solid #14336b;padding:8px}
+.card table td{border-bottom:1px solid #e6eaf2;padding:6px 8px}
+.card table input{border:1px solid #c5cfe0;border-radius:6px}
+#vol,.dock{border:1px solid #dde3ee!important;border-radius:10px;box-shadow:0 4px 16px #0002;font-size:14px}
+.dock a{color:#14336b;margin-left:10px;font-weight:600}`;
+  document.head.appendChild(css);
+  const tick=document.getElementById('toWord');
+  if(tick)tick.closest('div').classList.add('dock');
+})();
