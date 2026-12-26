@@ -86,16 +86,16 @@
     ['ਐਂਟਰ|ਇੰਟਰ|ਨਵੀਂ ਲਾਈਨ|ਨਿਊ ਲਾਈਨ','\n','↵ New line'],
     ['ਡੰਡੀ','।','। ਡੰਡੀ'],
     ['ਦੋ ਡੰਡੀ|ਦੋ ਡੰਡੀਆਂ','॥','॥ ਦੋ ਡੰਡੀ'],
-    ['ਇਨਵਰਟਡ ਕੌਮਾ|ਇਨਵਰਟਡ ਕਾਮਾ|ਇਨਵਰਟ ਕੌਮਾ|ਇਨਵਰਟ ਕਾਮਾ|ਪੁੱਠਾ ਕਾਮਾ|ਪੁੱਠਾ ਕੌਮਾ|ਪੁਠਾ ਕਾਮਾ|ਪੁਠਾ ਕੌਮਾ|ਪੁੱਟਾ ਕਾਮਾ|ਪੁਟਾ ਕਾਮਾ|ਪੁੱਠੇ ਕਾਮੇ|inverted comma|invert cama|putha cama|putha comma|puta cama','"','" Inverted comma'],
+    ['ਇਨਵਰਟਡ ਕੌਮਾ|ਇਨਵਰਟਡ ਕਾਮਾ|ਪੁੱਠੇ ਕਾਮੇ','"','" Inverted comma'],
     ['ਟੈਬ ਸਪੇਸ|ਟੈਬ ਬਟਨ','\t','⇥ Tab space'],
-    ['ਸਵਾਲੀਆ ਨਿਸ਼ਾਨ|ਸਵਾਲੀਆ ਨਿਸਾਨ|swaliya nishan|swaliya nisan','?','? Question mark'],
-    ['ਹੈਰਾਨੀ ਨਿਸ਼ਾਨ|ਹੈਰਾਨੀ ਨਿਸਾਨ|ਹੈਰਾਨੀ ਨਿਸਾਰ|hairani nishan|hairani nisar','!','! Hairani nishan'],
-    ['ਫੁੱਲ ਸਟਾਪ|ਫੁਲ ਸਟਾਪ|ਫੁੱਲ ਸਟੌਪ|ਫੁਲ ਸਟੌਪ|full stop|ful stop|ful stap','.','. Full stop']
+    ['ਪ੍ਰਸ਼ਨ ਚਿੰਨ੍ਹ|ਪ੍ਰਸ਼ਨ ਚਿੰਨ|ਸਵਾਲੀਆ ਚਿੰਨ੍ਹ|ਸਵਾਲੀਆ ਚਿੰਨ|ਸਵਾਲੀਆ ਨਿਸ਼ਾਨ','?','? Question mark'],
+    ['ਵਿਸਮਿਕ ਚਿੰਨ੍ਹ|ਵਿਸਮਿਕ ਚਿੰਨ|ਵਿਸਮਕ ਚਿੰਨ','!','! Vismak chin'],
+    ['ਫੁੱਲ ਸਟਾਪ|ਫੁਲ ਸਟਾਪ|full stop','.','. Full stop']
   ];
   let saved={};
-  try{saved=JSON.parse(localStorage.getItem('myCommands5'))||{};}catch(e){}
+  try{saved=JSON.parse(localStorage.getItem('myCommands2'))||{};}catch(e){}
   const words=i=>saved[i]!==undefined?saved[i]:list[i][0];
-  const keep=()=>{try{localStorage.setItem('myCommands5',JSON.stringify(saved));}catch(e){}};
+  const keep=()=>{try{localStorage.setItem('myCommands2',JSON.stringify(saved));}catch(e){}};
   const escape=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const original=window.cleanDictation;
   window.cleanDictation=heard=>{
@@ -152,53 +152,4 @@ button:focus-visible,input:focus-visible{outline:3px solid #f59e0b}
   document.head.appendChild(css);
   const tick=document.getElementById('toWord');
   if(tick)tick.closest('div').classList.add('dock');
-})();
-
-// numbered and bulleted lists, like Word
-(function(){
-  const box=document.getElementById('sourceText'); if(!box)return;
-  const item=/^([0-9੦-੯]+\. |• )/;
-  const digit=c=>c>='੦'&&c<='੯'?c.charCodeAt(0)-0x0A66:+c;
-  const value=s=>[...s].reduce((n,c)=>n*10+digit(c),0);
-  const write=(n,like)=>/[੦-੯]/.test(like)?String(n).replace(/\d/g,d=>String.fromCharCode(0x0A66+ +d)):String(n);
-  const changed=()=>box.dispatchEvent(new Event('input',{bubbles:true}));
-
-  function toggle(kind){
-    const v=box.value, a=v.lastIndexOf('\n',box.selectionStart-1)+1;
-    let b=v.indexOf('\n',box.selectionEnd); if(b<0)b=v.length;
-    const lines=v.slice(a,b).split('\n');
-    const has=l=>kind==='bullet'?l.startsWith('• '):/^[0-9੦-੯]+\. /.test(l);
-    const off=lines.every(has); let n=0;
-    box.setRangeText(lines.map(l=>{const bare=l.replace(item,'');return off?bare:(kind==='bullet'?'• ':(++n)+'. ')+bare;}).join('\n'),a,b,'end');
-    box.focus(); changed();
-  }
-  const bar=document.createElement('div'); bar.style.cssText='display:flex;gap:8px;margin:0 0 8px';
-  for(const [label,kind] of [['1. 2. 3. Numbering','number'],['• Bullets','bullet']]){
-    const b=document.createElement('button'); b.type='button'; b.className='btn small'; b.textContent=label;
-    b.onclick=()=>toggle(kind); bar.appendChild(b);
-  }
-  box.parentNode.insertBefore(bar,box);
-
-  box.addEventListener('keydown',e=>{   // Enter continues the list; Enter on an empty item ends it
-    if(e.key!=='Enter'||e.shiftKey||box.selectionStart!==box.selectionEnd)return;
-    const p=box.selectionStart, a=box.value.lastIndexOf('\n',p-1)+1, line=box.value.slice(a,p), m=line.match(item);
-    if(!m)return;
-    e.preventDefault();
-    if(line===m[0])box.setRangeText('',a,p,'end');
-    else box.setRangeText('\n'+(m[0]==='• '?'• ':write(value(m[0].slice(0,-2))+1,m[0])+'. '),p,p,'end');
-    changed();
-  });
-
-  const original=window.cleanDictation;
-  if(typeof original!=='function')return;
-  window.cleanDictation=heard=>{
-    let t=original(heard)||'';
-    const at=typeof live!=='undefined'&&live?live.start:box.value.length;   // text before this phrase
-    const before=box.value.slice(0,at);
-    const found=[...before.matchAll(/(?:^|\n)([0-9੦-੯]+)\. /g)].pop();
-    let n=found?value(found[1]):0;
-    const start=(mark,pos)=>(pos===0&&(!before||before.endsWith('\n'))?'':'\n')+mark;
-    t=t.replace(/(^|\s)(?:ਅਗਲਾ ਨੰਬਰ|ਨੰਬਰ ਲਾਈਨ|next number)(?=$|\s)\s*/gi,(m,s,pos)=>start((++n)+'. ',pos));
-    return t.replace(/(^|\s)(?:ਬੁਲੇਟ|ਬੁਲਟ|bullet)(?=$|\s)\s*/gi,(m,s,pos)=>start('• ',pos));
-  };
 })();
