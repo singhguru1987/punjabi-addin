@@ -14,13 +14,13 @@
   document.head.appendChild(css);
 
   // show or hide each box; the choice is remembered
-  const folded=load('folded',{});
+  const folded=load('folded2',{});
   document.querySelectorAll('.card').forEach((card,n)=>{
     const head=card.querySelector('.card-header'); if(!head)return;
     const b=document.createElement('button'); b.type='button'; b.className='fold';
     const set=h=>{card.classList.toggle('folded',h);b.textContent=h?'▸ Show':'▾ Hide';};
-    set(!!folded[n]);
-    b.onclick=e=>{e.stopPropagation();folded[n]=!card.classList.contains('folded');set(folded[n]);save('folded',folded);};
+    set(folded[n]===undefined?n>0:folded[n]);
+    b.onclick=e=>{e.stopPropagation();folded[n]=!card.classList.contains('folded');set(folded[n]);save('folded2',folded);};
     head.appendChild(b);
   });
 
@@ -83,19 +83,19 @@
 (function(){
   if(typeof window.cleanDictation!=='function')return;
   const list=[ // words to say (separate with |), what gets typed, its name
-    ['ਐਂਟਰ|ਇੰਟਰ|ਨਵੀਂ ਲਾਈਨ|ਨਿਊ ਲਾਈਨ','\n','New line'],
-    ['ਨਵਾਂ ਪੈਰਾ|ਪੈਰਾਗ੍ਰਾਫ|ਪੈਰਾਗਰਾਫ','\n\n','New paragraph'],
-    ['ਡੰਡੀ|ਫੁੱਲ ਸਟਾਪ','।','।'],
-    ['ਦੋ ਡੰਡੀ|ਦੋ ਡੰਡੀਆਂ','॥','॥'],
-    ['ਕੌਮਾ|ਕਾਮਾ',',',','],
-    ['ਪ੍ਰਸ਼ਨ ਚਿੰਨ੍ਹ|ਸਵਾਲੀਆ ਨਿਸ਼ਾਨ','?','?'],
-    ['ਵਿਸਮਿਕ ਚਿੰਨ੍ਹ','!','!'],
-    ['ਟੈਬ ਬਟਨ','\t','Tab space']
+    ['ਐਂਟਰ|ਇੰਟਰ|ਨਵੀਂ ਲਾਈਨ|ਨਿਊ ਲਾਈਨ','\n','↵ New line'],
+    ['ਡੰਡੀ','।','। ਡੰਡੀ'],
+    ['ਦੋ ਡੰਡੀ|ਦੋ ਡੰਡੀਆਂ','॥','॥ ਦੋ ਡੰਡੀ'],
+    ['ਇਨਵਰਟਡ ਕੌਮਾ|ਇਨਵਰਟਡ ਕਾਮਾ|ਪੁੱਠੇ ਕਾਮੇ','"','" Inverted comma'],
+    ['ਟੈਬ ਸਪੇਸ|ਟੈਬ ਬਟਨ','\t','⇥ Tab space'],
+    ['ਪ੍ਰਸ਼ਨ ਚਿੰਨ੍ਹ|ਪ੍ਰਸ਼ਨ ਚਿੰਨ|ਸਵਾਲੀਆ ਚਿੰਨ੍ਹ|ਸਵਾਲੀਆ ਚਿੰਨ|ਸਵਾਲੀਆ ਨਿਸ਼ਾਨ','?','? Question mark'],
+    ['ਵਿਸਮਿਕ ਚਿੰਨ੍ਹ|ਵਿਸਮਿਕ ਚਿੰਨ|ਵਿਸਮਕ ਚਿੰਨ','!','! Vismak chin'],
+    ['ਫੁੱਲ ਸਟਾਪ|ਫੁਲ ਸਟਾਪ|full stop','.','. Full stop']
   ];
   let saved={};
-  try{saved=JSON.parse(localStorage.getItem('myCommands'))||{};}catch(e){}
+  try{saved=JSON.parse(localStorage.getItem('myCommands2'))||{};}catch(e){}
   const words=i=>saved[i]!==undefined?saved[i]:list[i][0];
-  const keep=()=>{try{localStorage.setItem('myCommands',JSON.stringify(saved));}catch(e){}};
+  const keep=()=>{try{localStorage.setItem('myCommands2',JSON.stringify(saved));}catch(e){}};
   const escape=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const original=window.cleanDictation;
   window.cleanDictation=heard=>{
@@ -121,8 +121,9 @@
   });
   card.querySelector('button').onclick=()=>{saved={};keep();table.querySelectorAll('input').forEach((x,i)=>x.value=list[i][0]);};
   main.parentNode.insertBefore(card,main);
+  card.classList.add('folded');
   const head=card.querySelector('.card-header'), b=document.createElement('button');
-  b.type='button'; b.className='fold'; b.textContent='▾ Hide';
+  b.type='button'; b.className='fold'; b.textContent='▸ Show';
   b.onclick=()=>{b.textContent=card.classList.toggle('folded')?'▸ Show':'▾ Hide';};
   head.appendChild(b);
 })();
@@ -131,21 +132,23 @@
 (function(){
   const css=document.createElement('style');
   css.textContent=`
-body{background:#f3f5f9;color:#17233a;font-family:"Segoe UI",Raavi,sans-serif;padding-bottom:110px}
-#pageTitle{color:#14336b;border-bottom:4px solid #e8890c;display:inline-block;padding-bottom:6px}
-.card{background:#fff;border:1px solid #dde3ee;border-radius:12px;box-shadow:0 4px 16px #14336b12;overflow:hidden;margin-bottom:18px}
-.card-header{background:#14336b!important;color:#fff!important;border-bottom:3px solid #e8890c;padding:12px 18px}
+body{background:linear-gradient(180deg,#e9eefb 0,#f6f7fb 260px) fixed;color:#17233a;font-family:"Segoe UI",Raavi,sans-serif;padding-bottom:110px}
+#pageTitle{background:linear-gradient(120deg,#0f2557,#2a4fa8);color:#fff!important;border-left:8px solid #f59e0b;border-radius:14px;padding:16px 26px;box-shadow:0 8px 22px #0f255733;width:100%;box-sizing:border-box}
+.card{background:#fff;border:0;border-radius:16px;box-shadow:0 6px 24px #0f255718;overflow:hidden;margin-bottom:14px}
+.card-header{background:linear-gradient(120deg,#0f2557,#24468f)!important;color:#fff!important;border-bottom:3px solid #f59e0b;padding:12px 20px;margin:0}
+.card.folded>.card-header{background:#fff!important;color:#0f2557!important;border-bottom:0;border-left:6px solid #f59e0b}
+.card.folded .card-header *:not(button):not(input){color:#0f2557!important;margin-top:0;margin-bottom:0}
 .card-body{padding:18px}
-textarea{border:1px solid #c5cfe0!important;border-radius:8px!important;line-height:1.7;padding:14px!important}
-textarea:focus{outline:3px solid #e8890c55;border-color:#14336b!important}
-button{border-radius:8px;transition:filter .15s}
-button:hover{filter:brightness(.95)}
-button:focus-visible,input:focus-visible{outline:3px solid #e8890c}
-.card table th{border-bottom:2px solid #14336b;padding:8px}
-.card table td{border-bottom:1px solid #e6eaf2;padding:6px 8px}
-.card table input{border:1px solid #c5cfe0;border-radius:6px}
-#vol,.dock{border:1px solid #dde3ee!important;border-radius:10px;box-shadow:0 4px 16px #0002;font-size:14px}
-.dock a{color:#14336b;margin-left:10px;font-weight:600}`;
+textarea{border:1px solid #cbd5ea!important;border-radius:12px!important;background:#fbfcff;line-height:1.8;padding:14px!important}
+textarea:focus{outline:3px solid #f59e0b55;border-color:#24468f!important}
+button{border-radius:999px;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b}
+.card table th{border-bottom:2px solid #24468f;padding:8px}
+.card table td{border-bottom:1px solid #e6eaf2;padding:6px 8px;font-weight:600}
+.card table input{border:1px solid #cbd5ea;border-radius:8px}
+#vol,.dock{border:0!important;border-radius:14px;box-shadow:0 6px 24px #0f255733;font-size:14px}
+.dock a{color:#24468f;margin-left:10px;font-weight:600}`;
   document.head.appendChild(css);
   const tick=document.getElementById('toWord');
   if(tick)tick.closest('div').classList.add('dock');

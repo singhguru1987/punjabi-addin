@@ -785,7 +785,9 @@
                         convertedText = window.toAscii(composeNukta(sourceText));  // ਸ਼ → S, not sæ
                         break;
                     case 'unicode_to_transliterate':
-                        convertedText = window.toEnglish(sourceText);
+                        convertedText = sourceText.split('\n').map(line => !line.trim() ? line : window.toEnglish(
+                            /[\u0A00-\u0A7F]/.test(line) ? line : window.toUnicode(line))   // AnmolLipi → Unicode first
+                            .replace(/\s*\|\|/g, ' ||').replace(/\s*\|(?!\|)\s*(?<!\|\|)/g, '. ').trim()).join('\n');
                         break;
                     default:
                         convertedText = sourceText;
